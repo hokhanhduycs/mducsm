@@ -591,9 +591,9 @@
 
     .course-grid {
       display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 18px;
-      align-items: start;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 20px;
+      align-items: stretch;
       overflow-anchor: none;
     }
 
@@ -807,6 +807,10 @@
       padding-bottom: 18px;
     }
 
+    .course.no-details .course-header {
+      padding-bottom: 0;
+    }
+
     .course-meta {
       display: flex;
       flex-wrap: wrap;
@@ -835,6 +839,847 @@
 
     .course-header .btn:hover .cta-btn-arrow {
       transform: translateX(4px);
+    }
+
+    .course-header .btn.is-disabled,
+    .course.featured .btn.is-disabled {
+      background: rgba(255, 255, 255, 0.05);
+      color: var(--muted);
+      border-color: rgba(255, 255, 255, 0.14);
+      box-shadow: none;
+      cursor: not-allowed;
+      letter-spacing: 0.4px;
+      font-weight: 700;
+    }
+
+    .course-header .btn.is-disabled:hover,
+    .course.featured .btn.is-disabled:hover {
+      background: rgba(255, 255, 255, 0.05);
+      transform: none;
+      box-shadow: none;
+    }
+
+    .course.featured .btn.is-disabled::after {
+      display: none;
+    }
+
+    /* --- DISABLED COURSE CARD (RED DIAGONAL SLASH) --- */
+    .course.is-disabled-card {
+      position: relative;
+      overflow: hidden;
+      border-color: rgba(239, 68, 68, 0.28);
+      background: linear-gradient(160deg, #131418, #0c0d10);
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.55);
+      cursor: not-allowed;
+    }
+
+    .course.is-disabled-card::before {
+      display: none;
+    }
+
+    .course.is-disabled-card:hover {
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.55);
+    }
+
+    .course.is-disabled-card .course-header {
+      flex: 1;
+      opacity: 0.44;
+      filter: grayscale(0.5);
+      pointer-events: none;
+      user-select: none;
+    }
+
+    .course.is-disabled-card .ribbon {
+      animation: none;
+      box-shadow: none;
+    }
+
+    .course-disabled-overlay {
+      position: absolute;
+      inset: 0;
+      z-index: 4;
+      pointer-events: none;
+      background: linear-gradient(135deg, rgba(239, 68, 68, 0.04) 0%, rgba(12, 10, 14, 0.22) 50%, rgba(239, 68, 68, 0.05) 100%);
+    }
+
+    .course-disabled-svg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      overflow: visible;
+    }
+
+    .course-disabled-svg line {
+      stroke: rgba(239, 68, 68, 0.85);
+      stroke-width: 2.5;
+      filter: drop-shadow(0 0 8px rgba(239, 68, 68, 0.65));
+    }
+
+    .course-disabled-stamp {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%) rotate(var(--slash-angle, 30deg));
+      padding: 5px 14px;
+      border-radius: 999px;
+      background: rgba(16, 10, 13, 0.94);
+      border: 1px solid rgba(239, 68, 68, 0.72);
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.75), 0 0 14px rgba(239, 68, 68, 0.28);
+      color: #fca5a5;
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 0.8px;
+      text-transform: uppercase;
+      white-space: nowrap;
+    }
+
+    /* --- MENTORSHIP 1•1 CTA CARD (CINEMATIC LUXURY FLAGSHIP VAULT) --- */
+    @property --gold-angle {
+      syntax: "<angle>";
+      initial-value: 0deg;
+      inherits: false;
+    }
+
+    @keyframes rotateGoldBorder {
+      from {
+        --gold-angle: 0deg;
+      }
+      to {
+        --gold-angle: 360deg;
+      }
+    }
+
+    @keyframes cardFoilSweep {
+      0%, 20% {
+        transform: translateX(-72%);
+      }
+      56%, 100% {
+        transform: translateX(72%);
+      }
+    }
+
+    @keyframes eyebrowDotPulse {
+      0%, 100% {
+        opacity: 1;
+        transform: scale(1);
+        box-shadow: 0 0 8px #4ade80, 0 0 16px rgba(74, 222, 128, 0.75);
+      }
+      50% {
+        opacity: 0.72;
+        transform: scale(0.84);
+        box-shadow: 0 0 4px #4ade80, 0 0 6px rgba(74, 222, 128, 0.35);
+      }
+    }
+
+    @keyframes goldTextSheen {
+      0%, 100% {
+        background-position: 0% 50%;
+      }
+      50% {
+        background-position: 100% 50%;
+      }
+    }
+
+    @keyframes goldSparkRise {
+      0% {
+        transform: translateY(18px) scale(0.5);
+        opacity: 0;
+      }
+      22% {
+        opacity: 0.85;
+      }
+      78% {
+        opacity: 0.45;
+      }
+      100% {
+        transform: translateY(-140px) scale(1.1);
+        opacity: 0;
+      }
+    }
+
+    .course.course-diamond-cta {
+      grid-column: 1 / -1;
+      position: relative;
+      padding: 40px 42px;
+      border: 1px solid rgba(213, 173, 98, 0.48);
+      border-radius: 18px;
+      background:
+        radial-gradient(ellipse 75% 65% at 18% 0%, rgba(245, 223, 172, 0.2) 0%, transparent 56%),
+        radial-gradient(ellipse 70% 80% at 88% 100%, rgba(213, 173, 98, 0.16) 0%, transparent 58%),
+        linear-gradient(150deg, #15171f 0%, #0d0f15 48%, #090b10 100%);
+      box-shadow:
+        0 30px 80px rgba(0, 0, 0, 0.92),
+        0 0 70px rgba(213, 173, 98, 0.2),
+        0 0 0 1px rgba(245, 223, 172, 0.08),
+        inset 0 1px 0 rgba(255, 244, 214, 0.52);
+      overflow: hidden;
+      z-index: 3;
+      transform-style: preserve-3d;
+      will-change: transform;
+      transition: box-shadow 0.4s ease, border-color 0.4s ease;
+    }
+
+    /* Dual counter-rotating liquid-gold orbiting border beams */
+    .course.course-diamond-cta::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      border-radius: 18px;
+      padding: 1.75px;
+      background: conic-gradient(
+        from var(--gold-angle),
+        rgba(213, 173, 98, 0.14) 0deg,
+        rgba(245, 223, 172, 0.95) 38deg,
+        #fffaf0 50deg,
+        rgba(213, 173, 98, 0.85) 64deg,
+        rgba(213, 173, 98, 0.14) 115deg,
+        rgba(213, 173, 98, 0.14) 180deg,
+        rgba(245, 223, 172, 0.85) 218deg,
+        #fff7de 230deg,
+        rgba(213, 173, 98, 0.78) 244deg,
+        rgba(213, 173, 98, 0.14) 295deg,
+        rgba(213, 173, 98, 0.14) 360deg
+      );
+      -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+      -webkit-mask-composite: xor;
+      mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+      mask-composite: exclude;
+      pointer-events: none;
+      z-index: 4;
+      animation: rotateGoldBorder 5s linear infinite;
+    }
+
+    /* Satin champagne-gold specular sweep */
+    .course.course-diamond-cta::after {
+      content: "";
+      position: absolute;
+      inset: -45% -60%;
+      background: linear-gradient(
+        112deg,
+        transparent 41%,
+        rgba(245, 223, 172, 0.05) 47%,
+        rgba(255, 247, 224, 0.13) 50%,
+        rgba(245, 223, 172, 0.04) 53%,
+        transparent 59%
+      );
+      transform: translateX(-72%);
+      animation: cardFoilSweep 7s ease-in-out infinite;
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    .course.course-diamond-cta:hover {
+      border-color: rgba(245, 223, 172, 0.9);
+      box-shadow:
+        0 36px 90px rgba(0, 0, 0, 0.94),
+        0 0 90px rgba(213, 173, 98, 0.34),
+        inset 0 1px 0 rgba(255, 248, 226, 0.75);
+    }
+
+    /* Dynamic cursor-following liquid-gold studio spotlight */
+    .mentorship-spotlight {
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(
+        520px circle at var(--mx, 50%) var(--my, 15%),
+        rgba(245, 223, 172, 0.16),
+        rgba(213, 173, 98, 0.05) 38%,
+        transparent 66%
+      );
+      opacity: 0.72;
+      transition: opacity 0.35s ease;
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    .course.course-diamond-cta:hover .mentorship-spotlight {
+      opacity: 1;
+    }
+
+    /* Floating champagne-gold stardust particles */
+    .mentorship-sparks {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    .mentorship-sparks span {
+      position: absolute;
+      bottom: -8px;
+      width: 3px;
+      height: 3px;
+      border-radius: 50%;
+      background: #fff4d4;
+      box-shadow: 0 0 8px #f5dfac, 0 0 14px rgba(213, 173, 98, 0.9);
+      opacity: 0;
+      animation: goldSparkRise 5.6s ease-in infinite;
+    }
+
+    .mentorship-sparks span:nth-child(1) { left: 10%; animation-duration: 5.2s; animation-delay: 0s; width: 2.5px; height: 2.5px; }
+    .mentorship-sparks span:nth-child(2) { left: 26%; animation-duration: 6.4s; animation-delay: 1.4s; width: 3px; height: 3px; }
+    .mentorship-sparks span:nth-child(3) { left: 45%; animation-duration: 4.8s; animation-delay: 2.7s; width: 2px; height: 2px; }
+    .mentorship-sparks span:nth-child(4) { left: 64%; animation-duration: 5.9s; animation-delay: 0.8s; width: 3.5px; height: 3.5px; }
+    .mentorship-sparks span:nth-child(5) { left: 79%; animation-duration: 6.8s; animation-delay: 2.1s; width: 2.5px; height: 2.5px; }
+    .mentorship-sparks span:nth-child(6) { left: 91%; animation-duration: 5.4s; animation-delay: 3.5s; width: 3px; height: 3px; }
+
+    .diamond-progress {
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 2.5px;
+      background: rgba(255, 255, 255, 0.06);
+      pointer-events: none;
+      z-index: 5;
+      overflow: hidden;
+    }
+
+    .diamond-progress-bar {
+      display: block;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(90deg, rgba(213, 173, 98, 0.18) 0%, #d5ad62 55%, #f5dfac 88%, #ffffff 100%);
+      box-shadow: 0 0 14px rgba(245, 223, 172, 0.9);
+      transform-origin: left center;
+      animation: diamondProgress 6s linear infinite;
+      will-change: transform, opacity;
+    }
+
+    .course.course-diamond-cta:hover .diamond-progress-bar {
+      animation-play-state: paused;
+    }
+
+    @keyframes diamondProgress {
+      0% {
+        transform: scaleX(0);
+        opacity: 1;
+      }
+      92% {
+        transform: scaleX(1);
+        opacity: 1;
+      }
+      100% {
+        transform: scaleX(1);
+        opacity: 0;
+      }
+    }
+
+    .course-diamond-cta .cta-grid-bg {
+      background-image:
+        linear-gradient(to right, rgba(213, 173, 98, 0.07) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(213, 173, 98, 0.07) 1px, transparent 1px);
+      background-size: 28px 28px;
+      mask-image: radial-gradient(ellipse 85% 75% at 50% 50%, black 25%, transparent 82%);
+      -webkit-mask-image: radial-gradient(ellipse 85% 75% at 50% 50%, black 25%, transparent 82%);
+    }
+
+    .course-diamond-cta .cta-core-glow {
+      width: 560px;
+      height: 240px;
+      background: radial-gradient(ellipse at center, rgba(245, 223, 172, 0.22), rgba(213, 173, 98, 0.09) 48%, transparent 74%);
+      transition: transform 0.45s ease, opacity 0.45s ease;
+      opacity: 0.88;
+    }
+
+    .course.course-diamond-cta:hover .cta-core-glow {
+      opacity: 1;
+      transform: translate(-50%, -50%) scale(1.1);
+    }
+
+    .course-diamond-cta .cta-corner {
+      width: 15px;
+      height: 15px;
+      border-color: var(--gold2);
+      filter: drop-shadow(0 0 7px rgba(245, 223, 172, 0.72));
+      transition: width 0.3s ease, height 0.3s ease, border-color 0.3s ease;
+      z-index: 5;
+    }
+
+    .course.course-diamond-cta:hover .cta-corner {
+      width: 20px;
+      height: 20px;
+      border-color: #fff8e3;
+    }
+
+    /* Executive Split Content Stage */
+    .course-diamond-cta .cta-content {
+      position: relative;
+      z-index: 2;
+      display: grid;
+      grid-template-columns: minmax(0, 1.32fr) minmax(300px, 0.88fr);
+      gap: 36px;
+      align-items: center;
+      width: 100%;
+      max-width: none;
+      text-align: left;
+    }
+
+    .mentorship-left {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+    }
+
+    .mentorship-badges {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+
+    .course-diamond-cta .cta-eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      color: #fff4d4;
+      background: linear-gradient(135deg, rgba(213, 173, 98, 0.26), rgba(213, 173, 98, 0.08));
+      border: 1px solid rgba(245, 223, 172, 0.58);
+      box-shadow: 0 0 24px rgba(213, 173, 98, 0.3), inset 0 1px 0 rgba(255, 248, 226, 0.42);
+      padding: 6px 16px;
+      font-size: 12px;
+      font-weight: 900;
+      letter-spacing: 2.4px;
+      margin-bottom: 0;
+    }
+
+    .mentorship-live-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 5px 12px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.8px;
+      text-transform: uppercase;
+      color: #bbf7d0;
+      background: rgba(74, 222, 128, 0.1);
+      border: 1px solid rgba(74, 222, 128, 0.35);
+    }
+
+    .mentorship-live-tag::before {
+      content: "";
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: #4ade80;
+      animation: eyebrowDotPulse 2s ease-in-out infinite;
+      flex-shrink: 0;
+    }
+
+    .mentorship-headline {
+      margin: 0 0 12px;
+      font-size: clamp(24px, 2.8vw, 34px);
+      font-weight: 900;
+      line-height: 1.2;
+      letter-spacing: -0.7px;
+      background: linear-gradient(125deg, #ffffff 0%, #fff7e2 58%, #e4be73 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .course-diamond-cta .mentorship-desc {
+      font-size: 15px;
+      line-height: 1.72;
+      color: #d6dae2;
+      margin: 0 0 22px;
+      max-width: 58ch;
+    }
+
+    /* --- 3D ORBITING MENTORSHIP PILLARS --- */
+    .mentorship-orbit-wrap {
+      position: relative;
+      width: 100%;
+      height: 158px;
+      margin-top: 2px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      perspective: 950px;
+      user-select: none;
+      touch-action: pan-y;
+      cursor: grab;
+      overflow: visible;
+    }
+
+    .mentorship-orbit-wrap:active {
+      cursor: grabbing;
+    }
+
+    @keyframes orbitRingSpin {
+      from {
+        transform: rotateX(75deg) rotateZ(0deg);
+      }
+      to {
+        transform: rotateX(75deg) rotateZ(360deg);
+      }
+    }
+
+    .m-orbit-ring {
+      position: absolute;
+      width: min(86%, 430px);
+      height: 136px;
+      border-radius: 50%;
+      border: 1.5px solid rgba(213, 173, 98, 0.38);
+      border-top-color: rgba(255, 245, 214, 0.9);
+      border-right-color: rgba(245, 223, 172, 0.65);
+      box-shadow:
+        0 0 28px rgba(213, 173, 98, 0.22),
+        inset 0 0 24px rgba(213, 173, 98, 0.14);
+      transform: rotateX(75deg);
+      animation: orbitRingSpin 24s linear infinite;
+      pointer-events: none;
+    }
+
+    .m-orbit-ring::before {
+      content: "";
+      position: absolute;
+      inset: 14px;
+      border-radius: 50%;
+      border: 1px dashed rgba(245, 223, 172, 0.28);
+    }
+
+    .m-orbit-core {
+      position: absolute;
+      width: 140px;
+      height: 52px;
+      border-radius: 50%;
+      background: radial-gradient(ellipse at center, rgba(245, 223, 172, 0.32) 0%, rgba(213, 173, 98, 0.08) 55%, transparent 78%);
+      filter: blur(14px);
+      pointer-events: none;
+    }
+
+    .m-orbit-stage {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transform-style: preserve-3d;
+    }
+
+    .m-orbit-card {
+      position: absolute;
+      width: 214px;
+      padding: 11px 14px;
+      border-radius: 12px;
+      background: linear-gradient(155deg, rgba(26, 28, 38, 0.92), rgba(12, 14, 20, 0.96));
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid rgba(213, 173, 98, 0.28);
+      box-shadow:
+        0 12px 28px rgba(0, 0, 0, 0.68),
+        inset 0 1px 0 rgba(255, 244, 214, 0.16);
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      text-align: left;
+      cursor: pointer;
+      will-change: transform, opacity;
+      transition: border-color 0.28s ease, box-shadow 0.28s ease, background 0.28s ease;
+    }
+
+    .m-orbit-card.is-front {
+      border-color: rgba(245, 223, 172, 0.82);
+      background: linear-gradient(155deg, rgba(38, 34, 26, 0.96), rgba(15, 17, 24, 0.98));
+      box-shadow:
+        0 18px 38px rgba(0, 0, 0, 0.82),
+        0 0 26px rgba(213, 173, 98, 0.34),
+        inset 0 1px 0 rgba(255, 248, 226, 0.45);
+    }
+
+    .m-orbit-card:hover {
+      border-color: #fff3cf;
+      box-shadow:
+        0 20px 44px rgba(0, 0, 0, 0.88),
+        0 0 32px rgba(245, 223, 172, 0.48),
+        inset 0 1px 0 rgba(255, 250, 232, 0.6);
+    }
+
+    .m-orbit-icon {
+      width: 34px;
+      height: 34px;
+      border-radius: 9px;
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-style: normal;
+      font-size: 14px;
+      color: #0b0d12;
+      background: linear-gradient(135deg, #fff3cf 0%, #e5be70 55%, #b88732 100%);
+      box-shadow: 0 4px 14px rgba(213, 173, 98, 0.42), inset 0 1px 0 rgba(255, 255, 255, 0.7);
+    }
+
+    .m-orbit-meta {
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .m-orbit-code {
+      font-size: 9px;
+      font-weight: 800;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      color: var(--gold2);
+      line-height: 1.2;
+    }
+
+    .m-orbit-title {
+      font-size: 12.5px;
+      font-weight: 800;
+      color: #fff;
+      line-height: 1.3;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .m-orbit-hint {
+      position: absolute;
+      bottom: 0;
+      left: 50%;
+      transform: translateX(-50%);
+      font-size: 10px;
+      letter-spacing: 0.6px;
+      color: rgba(245, 223, 172, 0.45);
+      pointer-events: none;
+      white-space: nowrap;
+    }
+
+    @media (max-width: 520px) {
+      .mentorship-orbit-wrap {
+        height: 148px;
+      }
+
+      .m-orbit-card {
+        width: 176px;
+        padding: 9px 11px;
+        gap: 9px;
+      }
+
+      .m-orbit-icon {
+        width: 28px;
+        height: 28px;
+        font-size: 12px;
+      }
+
+      .m-orbit-title {
+        font-size: 11.5px;
+      }
+    }
+
+    /* Right Obsidian-Gold Pricing Vault */
+    .mentorship-vault {
+      position: relative;
+      padding: 26px 26px 24px;
+      border-radius: 14px;
+      background:
+        radial-gradient(ellipse at 50% 0%, rgba(245, 223, 172, 0.14) 0%, rgba(12, 14, 19, 0.92) 68%),
+        rgba(10, 12, 17, 0.86);
+      border: 1px solid rgba(240, 213, 154, 0.34);
+      box-shadow:
+        0 18px 45px rgba(0, 0, 0, 0.7),
+        inset 0 1px 0 rgba(255, 245, 214, 0.35);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+    }
+
+    .course-diamond-cta .diamond-price-heading {
+      margin: 0;
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .course-diamond-cta .diamond-price-heading::after {
+      content: "";
+      display: block;
+      width: 82%;
+      height: 1px;
+      margin: 14px 0 18px;
+      background: linear-gradient(90deg, transparent, rgba(240, 213, 154, 0.55), transparent);
+    }
+
+    .course-diamond-cta .diamond-price-old {
+      display: inline-flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      font-size: 15px;
+      line-height: 22px;
+      font-weight: 600;
+      color: #a6abb5;
+    }
+
+    .course-diamond-cta .diamond-discount {
+      display: inline-flex;
+      align-items: center;
+      padding: 2px 10px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 0.5px;
+      color: #ff8b90;
+      background: linear-gradient(135deg, rgba(255, 92, 99, 0.24), rgba(255, 92, 99, 0.1));
+      border: 1px solid rgba(255, 114, 120, 0.52);
+      box-shadow: 0 0 14px rgba(255, 92, 99, 0.26);
+    }
+
+    .diamond-save-chip {
+      display: inline-flex;
+      align-items: center;
+      padding: 2px 9px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--gold2);
+      background: rgba(213, 173, 98, 0.14);
+      border: 1px solid rgba(213, 173, 98, 0.35);
+    }
+
+    .course-diamond-cta .diamond-price-now {
+      display: inline-flex;
+      align-items: baseline;
+      gap: 7px;
+      font-size: 54px;
+      font-weight: 900;
+      font-variant-numeric: tabular-nums;
+      letter-spacing: -2.2px;
+      line-height: 1.04;
+      background: linear-gradient(120deg, #fffdf7 0%, #f5dfac 30%, #d5ad62 52%, #fff5d6 72%, #c89a42 100%);
+      background-size: 220% 100%;
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      filter: drop-shadow(0 8px 28px rgba(213, 173, 98, 0.48));
+      animation: goldTextSheen 5s ease-in-out infinite;
+    }
+
+    .course-diamond-cta .diamond-price-now small {
+      font-size: 14px;
+      font-weight: 800;
+      letter-spacing: 1.4px;
+      -webkit-text-fill-color: var(--gold2);
+    }
+
+    .course-diamond-cta .cta-action-wrap {
+      width: 100%;
+    }
+
+    .btn.diamond-btn-pulse {
+      position: relative;
+      overflow: hidden;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      width: 100%;
+      padding: 15px 22px;
+      font-size: 14px;
+      font-weight: 900;
+      letter-spacing: 2px;
+      color: #090b0f;
+      background: linear-gradient(135deg, #fff4d1 0%, #f1d28a 28%, #d5ad62 64%, #b3812b 100%);
+      border: 1px solid rgba(255, 247, 222, 0.85);
+      border-radius: 9px;
+      text-transform: uppercase;
+      cursor: pointer;
+      box-shadow:
+        0 12px 32px rgba(213, 173, 98, 0.4),
+        inset 0 1px 0 rgba(255, 255, 255, 0.88),
+        inset 0 -2px 0 rgba(112, 72, 10, 0.48);
+      animation: pulseGlow 2.4s infinite ease-in-out;
+      transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), filter 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    .btn.diamond-btn-pulse::after {
+      content: "";
+      position: absolute;
+      top: -50%;
+      left: -60%;
+      width: 44%;
+      height: 200%;
+      background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.72), transparent);
+      transform: rotate(25deg);
+      animation: btnShimmer 2.8s infinite ease-in-out;
+      pointer-events: none;
+    }
+
+    .btn.diamond-btn-pulse:hover {
+      background: linear-gradient(135deg, #fff8e2 0%, #f7dc9d 30%, #e1bc74 65%, #c29036 100%);
+      transform: translateY(-2px) scale(1.02);
+      filter: brightness(1.06);
+      animation-play-state: paused;
+      box-shadow:
+        0 16px 40px rgba(213, 173, 98, 0.7),
+        0 0 28px rgba(245, 223, 172, 0.6),
+        inset 0 1px 0 rgba(255, 255, 255, 0.95);
+    }
+
+    .btn.diamond-btn-pulse .cta-btn-arrow {
+      width: 17px;
+      height: 17px;
+      transition: transform 0.25s ease;
+      flex-shrink: 0;
+    }
+
+    .btn.diamond-btn-pulse:hover .cta-btn-arrow {
+      transform: translateX(6px);
+    }
+
+    .mentorship-vault-note {
+      margin: 12px 0 0;
+      font-size: 11.5px;
+      color: var(--muted);
+      letter-spacing: 0.2px;
+    }
+
+    @media (max-width: 860px) {
+      .course.course-diamond-cta {
+        padding: 30px 22px 26px;
+      }
+
+      .course-diamond-cta .cta-content {
+        grid-template-columns: 1fr;
+        gap: 24px;
+        text-align: center;
+      }
+
+      .mentorship-left {
+        align-items: center;
+      }
+
+      .mentorship-badges {
+        justify-content: center;
+      }
+
+      .course-diamond-cta .mentorship-desc {
+        font-size: 14px;
+        margin-bottom: 18px;
+      }
+
+      .mentorship-vault {
+        width: 100%;
+        padding: 22px 18px 20px;
+      }
+
+      .course-diamond-cta .diamond-price-now {
+        font-size: 46px;
+      }
     }
 
     .course-group {
@@ -905,6 +1750,10 @@
     @media (min-width: 1025px) {
       .course-header {
         min-height: 278px;
+      }
+
+      .course.no-details .course-header {
+        min-height: 260px;
       }
     }
 
@@ -1300,7 +2149,7 @@
         grid-template-columns: repeat(2, minmax(0, 1fr));
       }
 
-      .course.featured {
+      .course.course-diamond-cta {
         order: -1;
         grid-column: 1 / -1;
       }
@@ -1325,7 +2174,7 @@
         grid-template-columns: 1fr;
       }
 
-      .course.featured {
+      .course.course-diamond-cta {
         order: 0;
         grid-column: auto;
       }
@@ -3346,88 +4195,144 @@
           </div>
           <div class="course-grid" ref="coursesStage">
             <article class="course" v-for="course in courses" :key="course.code"
-              :class="{featured: course.featured, 'is-expanded': isCourseExpanded(course.code), 'is-instant': coursesInstantCollapse}">
-              <header class="course-header">
-                <div class="course-meta">
-                  <div class="course-code">{{ course.code }} — {{ course.level }}</div>
-                  <div v-if="course.tag" class="ribbon">{{ course.tag }}</div>
+              :class="{featured: course.featured, 'course-diamond-cta': course.isDiamondCta, 'is-disabled-card': course.disabled, 'no-details': !hasCourseDetails(course), 'is-expanded': hasCourseDetails(course) && isCourseExpanded(course.code), 'is-instant': coursesInstantCollapse}">
+              <template v-if="course.isDiamondCta">
+                <div class="diamond-progress" aria-hidden="true">
+                  <span class="diamond-progress-bar"></span>
                 </div>
-                <h3>{{ course.name }}</h3>
-                <div class="course-pricing">
-                  <div class="course-price-comparison">
-                    <template v-if="course.originalPrice > course.price">
-                      <del>${{ course.originalPrice.toFixed(2) }}</del>
-                      <span class="course-discount">-{{ courseDiscount(course) }}%</span>
-                    </template>
-                  </div>
-                  <div class="price">${{ course.price }} <small>USD</small></div>
-                </div>
-                <div class="course-desc">{{ course.subtitle }}</div>
-                <a class="btn" :class="course.featured ? 'course-vip-btn' : 'cta-btn-pulse'" :href="registerUrl(course.code)" target="_blank" rel="noopener">
-                  <span>ĐĂNG KÝ NGAY</span>
-                  <svg class="cta-btn-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
-                    <line x1="5" y1="12" x2="19" y2="12"></line>
-                    <polyline points="12 5 19 12 12 19"></polyline>
-                  </svg>
-                </a>
-              </header>
 
-              <div class="course-details-wrap">
-                <div class="course-details-inner">
-                  <div class="course-group" v-for="group in courseGroups" :key="group.title">
-                    <h4>{{ group.title }}</h4>
-                    <ul class="course-list" role="list">
-                      <li v-for="item in group.items" :key="item.text" :class="{unavailable: (group.unavailableFor || []).includes(course.code) ||
-                                                (item.unavailableFor || []).includes(course.code)}">
-                        <span class="course-status" aria-hidden="true"></span>
-                        <span class="course-status-label">Không bao gồm.</span>
-                        {{ (item.textByCourse && item.textByCourse[course.code]) || item.text }}
-                      </li>
-                    </ul>
+                <!-- Cursor Spotlight & Floating Gold Embers -->
+                <div class="mentorship-spotlight" aria-hidden="true"></div>
+                <div class="mentorship-sparks" aria-hidden="true">
+                  <span></span><span></span><span></span><span></span><span></span><span></span>
+                </div>
+
+                <!-- 4 Metal Corner Accents -->
+                <span class="cta-corner cta-corner-tl" aria-hidden="true"></span>
+                <span class="cta-corner cta-corner-tr" aria-hidden="true"></span>
+                <span class="cta-corner cta-corner-bl" aria-hidden="true"></span>
+                <span class="cta-corner cta-corner-br" aria-hidden="true"></span>
+
+                <!-- 3D Perspective Grid & Center Core Aura Glow -->
+                <div class="cta-grid-bg" aria-hidden="true"></div>
+                <div class="cta-core-glow" aria-hidden="true"></div>
+
+                <div class="cta-content">
+                  <div class="mentorship-left">
+                    <div class="mentorship-badges">
+                      <div class="eyebrow cta-eyebrow">{{ course.title }}</div>
+                      <span class="mentorship-live-tag">Đang mở đăng ký</span>
+                    </div>
+                    <h3 class="mentorship-headline">Đào tạo độc lập &amp; Cá nhân hóa 1-1</h3>
+                    <p class="mentorship-desc">{{ course.subtitle }}</p>
+                    <div class="mentorship-orbit-wrap" id="mentorshipOrbit" aria-label="3 giá trị cốt lõi Mentorship 1•1">
+                      <div class="m-orbit-ring" aria-hidden="true"></div>
+                      <div class="m-orbit-core" aria-hidden="true"></div>
+                      <div class="m-orbit-stage">
+                        <div class="m-orbit-card" data-orbit-index="0">
+                          <i class="m-orbit-icon" aria-hidden="true">✦</i>
+                          <div class="m-orbit-meta">
+                            <span class="m-orbit-code">01 • EXCLUSIVE</span>
+                            <span class="m-orbit-title">Độc lập 1-1 trực tiếp</span>
+                          </div>
+                        </div>
+                        <div class="m-orbit-card" data-orbit-index="1">
+                          <i class="m-orbit-icon" aria-hidden="true">◈</i>
+                          <div class="m-orbit-meta">
+                            <span class="m-orbit-code">02 • BESPOKE</span>
+                            <span class="m-orbit-title">Lộ trình cá nhân hóa</span>
+                          </div>
+                        </div>
+                        <div class="m-orbit-card" data-orbit-index="2">
+                          <i class="m-orbit-icon" aria-hidden="true">❖</i>
+                          <div class="m-orbit-meta">
+                            <span class="m-orbit-code">03 • FRAMEWORK</span>
+                            <span class="m-orbit-title">Tư duy &amp; Hệ thống rõ ràng</span>
+                          </div>
+                        </div>
+                      </div>
+                      <span class="m-orbit-hint" aria-hidden="true">✦ Kéo hoặc chạm để xoay 3D</span>
+                    </div>
+                  </div>
+
+                  <div class="mentorship-vault">
+                    <h2 class="diamond-price-heading">
+                      <span class="diamond-price-old" v-if="course.originalPrice > course.price">
+                        <del>${{ formatPrice(course.originalPrice) }}</del>
+                        <span class="diamond-discount">-{{ courseDiscount(course) }}%</span>
+                        <span class="diamond-save-chip">Tiết kiệm ${{ formatPrice(course.originalPrice - course.price) }}</span>
+                      </span>
+                      <span class="diamond-price-now">${{ formatPrice(course.price) }} <small>USD</small></span>
+                    </h2>
+
+                    <div class="cta-action-wrap">
+                      <a class="btn diamond-btn-pulse" :href="registerUrl(course.code)" target="_blank" rel="noopener">
+                        <span>{{ course.ctaText || 'ĐĂNG KÝ NGAY' }}</span>
+                        <svg class="cta-btn-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                          <line x1="5" y1="12" x2="19" y2="12"></line>
+                          <polyline points="12 5 19 12 12 19"></polyline>
+                        </svg>
+                      </a>
+                    </div>
+                    <p class="mentorship-vault-note">Liên hệ trực tiếp để nhận lộ trình &amp; sắp xếp lịch</p>
                   </div>
                 </div>
-              </div>
+              </template>
+              <template v-else>
+                <header class="course-header">
+                  <div class="course-meta">
+                    <div class="course-code">{{ course.hideCode ? course.level : course.code + ' — ' + course.level }}</div>
+                    <div v-if="course.tag" class="ribbon">{{ course.tag }}</div>
+                  </div>
+                  <h3>{{ course.name }}</h3>
+                  <div class="course-pricing">
+                    <div class="course-price-comparison" v-if="hasCourseDiscount">
+                      <template v-if="course.originalPrice > course.price">
+                        <del>${{ course.originalPrice.toFixed(2) }}</del>
+                        <span class="course-discount">-{{ courseDiscount(course) }}%</span>
+                      </template>
+                    </div>
+                    <div class="price">${{ course.price }} <small>USD</small></div>
+                  </div>
+                  <div class="course-desc">{{ course.subtitle }}</div>
+                  <button v-if="course.disabled" type="button" class="btn is-disabled" disabled>
+                    <span>{{ course.ctaText || 'ĐĂNG KÝ NGAY' }}</span>
+                  </button>
+                  <a v-else class="btn" :class="course.featured ? 'course-vip-btn' : 'cta-btn-pulse'" :href="registerUrl(course.code)" target="_blank" rel="noopener">
+                    <span>{{ course.ctaText || 'ĐĂNG KÝ NGAY' }}</span>
+                    <svg class="cta-btn-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                      <line x1="5" y1="12" x2="19" y2="12"></line>
+                      <polyline points="12 5 19 12 12 19"></polyline>
+                    </svg>
+                  </a>
+                </header>
 
-              <button type="button" class="course-expand-btn" @click="toggleCourse(course.code)"
-                :aria-expanded="isCourseExpanded(course.code) ? 'true' : 'false'">
-                <span>{{ isCourseExpanded(course.code) ? 'Thu gọn nội dung' : 'Nhấn để xem nội dung đầy đủ' }}</span>
-                <span class="course-expand-icon" aria-hidden="true">&#8595;</span>
-              </button>
+                <div class="course-details-wrap" v-if="hasCourseDetails(course)">
+                  <div class="course-details-inner">
+                    <div class="course-group" v-for="group in courseGroupsFor(course)" :key="group.title">
+                      <h4>{{ group.title }}</h4>
+                      <ul class="course-list" role="list" v-if="group.items && group.items.length">
+                        <li v-for="item in group.items" :key="item.text" :class="{unavailable: (group.unavailableFor || []).includes(course.code) ||
+                                                  (item.unavailableFor || []).includes(course.code)}">
+                          <span class="course-status" aria-hidden="true"></span>
+                          <span class="course-status-label">Không bao gồm.</span>
+                          {{ (item.textByCourse && item.textByCourse[course.code]) || item.text }}
+                        </li>
+                      </ul>
+                    </div>
+                  </div>
+                </div>
+
+                <button v-if="hasCourseDetails(course)" type="button" class="course-expand-btn" @click="toggleCourse(course.code)"
+                  :aria-expanded="isCourseExpanded(course.code) ? 'true' : 'false'">
+                  <span>{{ isCourseExpanded(course.code) ? 'Thu gọn nội dung' : 'Nhấn để xem nội dung đầy đủ' }}</span>
+                  <span class="course-expand-icon" aria-hidden="true">&#8595;</span>
+                </button>
+              </template>
             </article>
           </div>
           <p class="note">* Lịch học, hình thức ghi hình và thời hạn truy cập tài liệu được thông báo cụ thể khi đăng
             ký.</p>
-        </div>
-      </section>
-
-      <section id="privileges" style="background:#0d0f12">
-        <div class="wrap">
-          <div class="section-head">
-            <div class="eyebrow">Student privileges</div>
-            <h2>Quyền lợi học viên</h2>
-            <p>Mỗi cấp độ có phạm vi đào tạo và hỗ trợ khác nhau. Các quyền lợi được thiết kế để học viên biết rõ mình
-              nhận được gì.</p>
-          </div>
-          <div class="table-wrap">
-            <table>
-              <thead>
-                <tr>
-                  <th>Quyền lợi</th>
-                  <th>K2 </th>
-                  <th>K3</th>
-                  <th>M1</th>
-                </tr>
-              </thead>
-              <tbody>
-                <tr v-for="row in privileges" :key="row.name">
-                  <td>{{ row.name }}</td>
-                  <td v-for="(value, i) in row.values" :key="i" :class="value === '—' ? 'no' : 'yes'">{{ value }}</td>
-                </tr>
-              </tbody>
-            </table>
-          </div>
-          <p class="note">* Quyền lợi “Mentor riêng” của K2/K3 là dịch vụ thuê thêm, không nằm trong học phí khóa học.
-            Quyền lợi M1 thực hiện theo chương trình hơn 18 buổi.</p>
         </div>
       </section>
 
@@ -3469,43 +4374,8 @@
               <div class="offer">
                 Phí tin nhắn và phí stream được tính riêng theo gói. Thời lượng stream và cách đặt lịch
                 cần được thống nhất trước.
-                <p><strong>Ưu đãi nâng cấp K3 & M1:</strong> Học viên sử dụng dịch vụ Mentor được áp dụng chương trình
-                  SALE 30% khi mua K3 & M1.</p>
-
               </div>
             </div>
-            <div class="service">
-              <div class="course-code">02 / MENTOR SERVICE</div>
-              <h3>Thuê Mentor — MDucSM</h3>
-              <div class="sub">HỖ TRỢ CHUYÊN MÔN THEO GÓI</div>
-              <div class="table-wrap price-table">
-                <table>
-                  <thead>
-                    <tr>
-                      <th>Thời hạn</th>
-                      <!-- <th>Người hỗ trợ</th> -->
-                      <th>Stream 1-1 (giá)</th>
-                    </tr>
-                  </thead>
-                  <tbody>
-                    <tr v-for="item in mentorPlans" :key="item.period">
-                      <td>{{ item.period }}</td>
-                      <!-- <td>{{ item.person }}</td> -->
-                      <td><strong>{{ item.price }}</strong></td>
-                    </tr>
-                  </tbody>
-                </table>
-              </div>
-              <ul>
-                <li>Trao đổi và giải đáp vấn đề chuyên môn theo gói đã đăng ký.</li>
-                <li>Hướng dẫn phân tích và thực hành theo phạm vi dịch vụ.</li>
-                <li>Gói nhóm áp dụng cho nhóm 10 thành viên.</li>
-              </ul>
-              <div class="offer"><strong>Ưu đãi nâng cấp M1:</strong> Học viên sử dụng dịch vụ Mentor được áp dụng
-                chương trình SALE 50% khi mua M1. Vui lòng xác nhận điều kiện và cách tính ưu đãi trước khi thanh toán.
-              </div>
-            </div>
-
 
           </div>
         </div>
@@ -3894,19 +4764,29 @@
 ,
         courses: [
           {
-            code: 'K2', level: 'BEGINNER – Khởi đầu', name: 'Kiến thức', price: 139,
-            subtitle: '09 buổi học kiến thức — hoàn thành toàn bộ chương trình.',
-            featured: false
+            code: 'M1-1',
+            isDiamondCta: true,
+            title: 'Mentorship 1•1',
+            price: 1200,
+            originalPrice: 1500,
+            subtitle: 'Một chương trình đào tạo độc lập, cá nhân, để xây dựng phát triển tư duy, kiến thức và khả năng phân tích thị trường một cách rõ ràng có hệ thống.',
+            ctaText: 'ĐĂNG KÝ NGAY',
+            featured: false,
+            groups: []
           },
           {
-            code: 'K3', level: 'ADVANCED – Nâng cao', name: 'Kiến thức & Thực hành', price: 189, originalPrice: 222,
+            code: 'K3', hideCode: true, level: 'ADVANCED – Nâng cao', name: 'Kiến thức & Thực hành', price: 222,
             subtitle: '18 buổi học — kết hợp kiến thức, bài tập và sửa bài.',
-            featured: false, tag: 'ĐƯỢC QUAN TÂM'
+            featured: false, tag: 'ĐƯỢC QUAN TÂM',
+            ctaText: 'Tạm đóng đến cuối 2027', disabled: true,
+            groups: []
           },
           {
-            code: 'M1', level: 'MASTERY – Làm chủ kiến thức.', name: 'Đào tạo chuyên sâu', price: 379, originalPrice: 444,
+            code: 'M1', hideCode: true, level: 'MASTERY – Làm chủ kiến thức.', name: 'Đào tạo chuyên sâu', price: 444,
             subtitle: '> 18 buổi đào tạo — Mentor đồng hành',
-            featured: true, tag: 'BEST CHOICE • VIP'
+            featured: true, tag: 'BEST CHOICE • VIP',
+            ctaText: 'Tạm đóng đến cuối 2027', disabled: true,
+            groups: []
           }
         ],
         courseGroups: [
@@ -4043,6 +4923,11 @@
         ]
       },
       computed: {
+        hasCourseDiscount: function () {
+          return this.courses.some(function (course) {
+            return !course.isDiamondCta && course.originalPrice > course.price;
+          });
+        },
         feedbackTotalPages: function () {
           return Math.max(1, Math.ceil(this.feedbackImages.length / this.feedbackPerPage));
         },
@@ -4082,6 +4967,9 @@
         closeMobileMenu: function () {
           this.mobileMenuOpen = false;
         },
+        formatPrice: function (price) {
+          return Number(price).toLocaleString('en-US');
+        },
         courseDiscount: function (course) {
           return Math.round((1 - course.price / course.originalPrice) * 100);
         },
@@ -4114,6 +5002,12 @@
             });
           }
         },
+        courseGroupsFor: function (course) {
+          return Array.isArray(course.groups) ? course.groups : this.courseGroups;
+        },
+        hasCourseDetails: function (course) {
+          return this.courseGroupsFor(course).length > 0;
+        },
         isCourseExpanded: function (code) {
           return !!this.expandedCourses[code];
         },
@@ -4129,7 +5023,9 @@
           if (typeof window !== 'undefined' && window.innerWidth > 1024) {
             var self = this;
             this.courses.forEach(function (c) {
-              self.$set(self.expandedCourses, c.code, nextState);
+              if (self.hasCourseDetails(c)) {
+                self.$set(self.expandedCourses, c.code, nextState);
+              }
             });
           } else {
             this.$set(this.expandedCourses, code, nextState);
@@ -4662,6 +5558,246 @@
 
           animFrame = requestAnimationFrame(render);
           this._heroOrbitAnim = animFrame;
+        },
+        initMentorshipCard3d: function () {
+          var self = this;
+          this.$nextTick(function () {
+            var card = document.querySelector('.course.course-diamond-cta');
+            if (!card) return;
+
+            var tiltX = 0, targetTiltX = 0;
+            var tiltY = 0, targetTiltY = 0;
+            var isHovering = false;
+
+            var onMouseMove = function (e) {
+              if (window.innerWidth < 861) return;
+              var rect = card.getBoundingClientRect();
+              var px = (e.clientX - rect.left) / rect.width;
+              var py = (e.clientY - rect.top) / rect.height;
+              card.style.setProperty('--mx', (px * 100).toFixed(1) + '%');
+              card.style.setProperty('--my', (py * 100).toFixed(1) + '%');
+              targetTiltX = (0.5 - py) * 5.5;
+              targetTiltY = (px - 0.5) * 6.5;
+              isHovering = true;
+            };
+
+            var onMouseLeave = function () {
+              isHovering = false;
+              targetTiltX = 0;
+              targetTiltY = 0;
+              card.style.setProperty('--mx', '50%');
+              card.style.setProperty('--my', '15%');
+            };
+
+            card.addEventListener('mousemove', onMouseMove);
+            card.addEventListener('mouseleave', onMouseLeave);
+            self._mentorshipCard = card;
+            self._mentorshipMouseMove = onMouseMove;
+            self._mentorshipMouseLeave = onMouseLeave;
+
+            function animateCard() {
+              if (!document.hidden && window.innerWidth >= 861) {
+                tiltX += (targetTiltX - tiltX) * 0.1;
+                tiltY += (targetTiltY - tiltY) * 0.1;
+                if (Math.abs(tiltX) > 0.02 || Math.abs(tiltY) > 0.02 || isHovering) {
+                  card.style.transform =
+                    'perspective(1400px) rotateX(' + tiltX.toFixed(2) + 'deg) rotateY(' + tiltY.toFixed(2) + 'deg) translateY(' + (isHovering ? -4 : 0) + 'px)';
+                } else if (card.style.transform) {
+                  card.style.transform = '';
+                }
+              }
+              self._mentorshipAnim = requestAnimationFrame(animateCard);
+            }
+            self._mentorshipAnim = requestAnimationFrame(animateCard);
+          });
+        },
+        initMentorshipOrbit: function () {
+          var self = this;
+          this.$nextTick(function () {
+            var container = document.getElementById('mentorshipOrbit');
+            if (!container) return;
+            var cards = container.querySelectorAll('.m-orbit-card');
+            if (!cards.length) return;
+
+            var total = cards.length;
+            var angle = 0;
+            var baseSpeed = 0.004;
+            var targetSpeed = baseSpeed;
+            var currentSpeed = baseSpeed;
+            var hoveredCard = null;
+            var isDragging = false;
+            var lastX = 0;
+            var snapTarget = null;
+            var canHover = window.matchMedia && window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+
+            function getRadii() {
+              var w = container.offsetWidth || 320;
+              var cardW = cards[0].offsetWidth || 190;
+              var maxRx = Math.max(48, (w - cardW) / 2 + 12);
+              return {
+                rx: Math.min(w * 0.32, maxRx, 180),
+                ry: w < 520 ? 22 : 26,
+                rz: w < 520 ? 82 : 110
+              };
+            }
+
+            var radii = getRadii();
+            var handleResize = function () {
+              radii = getRadii();
+            };
+            window.addEventListener('resize', handleResize);
+            self._mOrbitResize = handleResize;
+
+            if (typeof ResizeObserver !== 'undefined') {
+              self._mOrbitObserver = new ResizeObserver(handleResize);
+              self._mOrbitObserver.observe(container);
+            }
+
+            cards.forEach(function (card, idx) {
+              if (canHover) {
+                card.addEventListener('mouseenter', function () {
+                  hoveredCard = card;
+                  targetSpeed = 0;
+                });
+                card.addEventListener('mouseleave', function () {
+                  if (hoveredCard === card) hoveredCard = null;
+                  targetSpeed = baseSpeed;
+                });
+              }
+              card.addEventListener('click', function () {
+                var targetTheta = Math.PI / 2 - idx * ((2 * Math.PI) / total);
+                var diff = ((targetTheta - angle + Math.PI) % (2 * Math.PI) + 2 * Math.PI) % (2 * Math.PI) - Math.PI;
+                snapTarget = angle + diff;
+              });
+            });
+
+            container.addEventListener('mousedown', function (e) {
+              isDragging = true;
+              snapTarget = null;
+              lastX = e.clientX;
+            });
+
+            var onWinMove = function (e) {
+              if (!isDragging) return;
+              var delta = e.clientX - lastX;
+              lastX = e.clientX;
+              angle += delta * 0.011;
+            };
+            var onWinUp = function () {
+              isDragging = false;
+            };
+            window.addEventListener('mousemove', onWinMove);
+            window.addEventListener('mouseup', onWinUp);
+            self._mOrbitMove = onWinMove;
+            self._mOrbitUp = onWinUp;
+
+            container.addEventListener('touchstart', function (e) {
+              if (!e.touches.length) return;
+              isDragging = true;
+              snapTarget = null;
+              hoveredCard = null;
+              targetSpeed = baseSpeed;
+              lastX = e.touches[0].clientX;
+            }, {passive: true});
+
+            container.addEventListener('touchmove', function (e) {
+              if (!isDragging || !e.touches.length) return;
+              var curX = e.touches[0].clientX;
+              var delta = curX - lastX;
+              lastX = curX;
+              angle += delta * 0.013;
+            }, {passive: true});
+
+            container.addEventListener('touchend', function () {
+              isDragging = false;
+            });
+
+            function renderOrbit() {
+              if (!document.hidden) {
+                if (!isDragging) {
+                  if (snapTarget !== null) {
+                    var remain = snapTarget - angle;
+                    if (Math.abs(remain) < 0.008) {
+                      angle = snapTarget;
+                      snapTarget = null;
+                    } else {
+                      angle += remain * 0.12;
+                    }
+                  } else {
+                    currentSpeed += (targetSpeed - currentSpeed) * 0.08;
+                    angle += currentSpeed;
+                  }
+                }
+
+                var frontIdx = 0;
+                var maxZ = -Infinity;
+                var positions = [];
+
+                for (var i = 0; i < total; i++) {
+                  var theta = angle + i * ((2 * Math.PI) / total);
+                  var x = radii.rx * Math.cos(theta);
+                  var z = radii.rz * Math.sin(theta);
+                  var y = radii.ry * Math.sin(theta);
+                  var rotY = -Math.cos(theta) * 20;
+                  positions.push({x: x, y: y, z: z, rotY: rotY});
+                  if (z > maxZ) {
+                    maxZ = z;
+                    frontIdx = i;
+                  }
+                }
+
+                for (var j = 0; j < total; j++) {
+                  var pos = positions[j];
+                  var normZ = (pos.z + radii.rz) / (2 * radii.rz);
+                  var scale = 0.74 + normZ * 0.32;
+                  var opacity = 0.42 + normZ * 0.58;
+                  var zIndex = Math.round(normZ * 100);
+                  var rotY = pos.rotY;
+                  var c = cards[j];
+
+                  if (hoveredCard === c) {
+                    scale = Math.max(scale, 1.1);
+                    opacity = 1;
+                    zIndex = 200;
+                    rotY = 0;
+                  }
+
+                  c.style.transform =
+                    'translate3d(' + pos.x.toFixed(1) + 'px, ' + pos.y.toFixed(1) + 'px, ' + pos.z.toFixed(1) + 'px) rotateY(' + rotY.toFixed(1) + 'deg) scale(' + scale.toFixed(3) + ')';
+                  c.style.opacity = opacity.toFixed(3);
+                  c.style.zIndex = zIndex;
+                  c.classList.toggle('is-front', j === frontIdx || hoveredCard === c);
+                }
+              }
+              self._mOrbitAnim = requestAnimationFrame(renderOrbit);
+            }
+            self._mOrbitAnim = requestAnimationFrame(renderOrbit);
+          });
+        },
+        initDisabledSlashes: function () {
+          var updateAngles = function () {
+            var overlays = document.querySelectorAll('.course-disabled-overlay');
+            overlays.forEach(function (el) {
+              var rect = el.getBoundingClientRect();
+              if (rect.width > 0 && rect.height > 0) {
+                var deg = Math.atan2(rect.height, rect.width) * (180 / Math.PI);
+                el.style.setProperty('--slash-angle', deg.toFixed(2) + 'deg');
+              }
+            });
+          };
+
+          this.$nextTick(updateAngles);
+          setTimeout(updateAngles, 120);
+          window.addEventListener('resize', updateAngles);
+          this._slashResize = updateAngles;
+
+          if (typeof ResizeObserver !== 'undefined') {
+            var ro = new ResizeObserver(updateAngles);
+            document.querySelectorAll('.course-disabled-overlay').forEach(function (el) {
+              ro.observe(el);
+            });
+            this._slashObserver = ro;
+          }
         }
       },
       mounted: function () {
@@ -4669,6 +5805,9 @@
         this.startRoadmapTimer();
         this.initHeroOrbit();
         this.initFeedback3d();
+        this.initMentorshipCard3d();
+        this.initMentorshipOrbit();
+        this.initDisabledSlashes();
         document.addEventListener('keydown', this.handleFeedbackKeydown);
         document.addEventListener('visibilitychange', this.handleVisibilityChange);
         window.addEventListener('scroll', this.handleSectionsScroll, {passive: true});
@@ -4676,6 +5815,36 @@
       beforeDestroy: function () {
         this.clearFeedbackTimer();
         this.clearRoadmapTimer();
+        if (this._mentorshipAnim) {
+          cancelAnimationFrame(this._mentorshipAnim);
+        }
+        if (this._mentorshipCard && this._mentorshipMouseMove) {
+          this._mentorshipCard.removeEventListener('mousemove', this._mentorshipMouseMove);
+        }
+        if (this._mentorshipCard && this._mentorshipMouseLeave) {
+          this._mentorshipCard.removeEventListener('mouseleave', this._mentorshipMouseLeave);
+        }
+        if (this._mOrbitAnim) {
+          cancelAnimationFrame(this._mOrbitAnim);
+        }
+        if (this._mOrbitResize) {
+          window.removeEventListener('resize', this._mOrbitResize);
+        }
+        if (this._mOrbitObserver) {
+          this._mOrbitObserver.disconnect();
+        }
+        if (this._mOrbitMove) {
+          window.removeEventListener('mousemove', this._mOrbitMove);
+        }
+        if (this._mOrbitUp) {
+          window.removeEventListener('mouseup', this._mOrbitUp);
+        }
+        if (this._slashResize) {
+          window.removeEventListener('resize', this._slashResize);
+        }
+        if (this._slashObserver) {
+          this._slashObserver.disconnect();
+        }
         if (this._heroOrbitAnim) {
           cancelAnimationFrame(this._heroOrbitAnim);
         }
