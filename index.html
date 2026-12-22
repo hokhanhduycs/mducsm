@@ -1240,9 +1240,9 @@
       border: 1px solid rgba(245, 223, 172, 0.58);
       box-shadow: 0 0 24px rgba(213, 173, 98, 0.3), inset 0 1px 0 rgba(255, 248, 226, 0.42);
       padding: 6px 16px;
-      font-size: 12px;
-      font-weight: 900;
-      letter-spacing: 2.4px;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 2px;
       margin-bottom: 0;
     }
 
@@ -1273,13 +1273,12 @@
 
     .mentorship-headline {
       margin: 0 0 12px;
-      font-size: clamp(24px, 2.8vw, 34px);
-      font-weight: 900;
-      line-height: 1.2;
-      letter-spacing: -0.7px;
-      background: linear-gradient(125deg, #ffffff 0%, #fff7e2 58%, #e4be73 100%);
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
+      font-family: 'Inter', Arial, sans-serif;
+      font-size: clamp(24px, 2.8vw, 32px);
+      font-weight: 700;
+      line-height: 1.25;
+      letter-spacing: -0.5px;
+      color: #fff;
     }
 
     .course-diamond-cta .mentorship-desc {
@@ -1424,9 +1423,9 @@
     }
 
     .m-orbit-code {
-      font-size: 9px;
-      font-weight: 800;
-      letter-spacing: 1.5px;
+      font-size: 9.5px;
+      font-weight: 700;
+      letter-spacing: 1.4px;
       text-transform: uppercase;
       color: var(--gold2);
       line-height: 1.2;
@@ -1434,7 +1433,7 @@
 
     .m-orbit-title {
       font-size: 12.5px;
-      font-weight: 800;
+      font-weight: 700;
       color: #fff;
       line-height: 1.3;
       white-space: nowrap;
@@ -1639,6 +1638,40 @@
 
     .btn.diamond-btn-pulse:hover .cta-btn-arrow {
       transform: translateX(6px);
+    }
+
+    .mentorship-detail-btn {
+      width: 100%;
+      margin-top: 10px;
+      padding: 11px 18px;
+      border-radius: 10px;
+      border: 1px solid rgba(213, 173, 98, 0.42);
+      background: rgba(213, 173, 98, 0.08);
+      color: var(--gold2);
+      font-family: 'Inter', Arial, sans-serif;
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: 0.4px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      cursor: pointer;
+      transition: background 0.22s ease, border-color 0.22s ease, color 0.22s ease, transform 0.22s ease, box-shadow 0.22s ease;
+    }
+
+    .mentorship-detail-btn:hover {
+      background: rgba(213, 173, 98, 0.18);
+      border-color: rgba(245, 223, 172, 0.78);
+      color: #fff;
+      transform: translateY(-1px);
+      box-shadow: 0 8px 22px rgba(213, 173, 98, 0.18);
+    }
+
+    .mentorship-detail-btn svg {
+      width: 15px;
+      height: 15px;
+      flex-shrink: 0;
     }
 
     .mentorship-vault-note {
@@ -3970,6 +4003,1056 @@
       }
     }
 
+    /* ================= 2027 BOOKING ROADMAP MODAL ================= */
+    .booking-modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 2600;
+      background: rgba(5, 6, 9, 0.84);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      overflow-y: auto;
+    }
+
+    .booking-modal-fade-enter-active,
+    .booking-modal-fade-leave-active {
+      transition: opacity 0.25s ease;
+    }
+
+    .booking-modal-fade-enter-active .booking-modal-dialog,
+    .booking-modal-fade-leave-active .booking-modal-dialog {
+      transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.25s ease;
+    }
+
+    .booking-modal-fade-enter,
+    .booking-modal-fade-leave-to {
+      opacity: 0;
+    }
+
+    .booking-modal-fade-enter .booking-modal-dialog,
+    .booking-modal-fade-leave-to .booking-modal-dialog {
+      transform: translateY(16px) scale(0.98);
+      opacity: 0;
+    }
+
+    .booking-modal-dialog {
+      position: relative;
+      width: min(1140px, 100%);
+      max-height: calc(100vh - 40px);
+      overflow-y: auto;
+      border-radius: 18px;
+      border: 1px solid rgba(213, 173, 98, 0.35);
+      background:
+        radial-gradient(ellipse 65% 45% at 75% 0%, rgba(213, 173, 98, 0.1), transparent 65%),
+        radial-gradient(ellipse 50% 40% at 10% 90%, rgba(143, 189, 155, 0.05), transparent 70%),
+        #0b0d12;
+      box-shadow: 0 32px 90px rgba(0, 0, 0, 0.85), 0 0 48px rgba(213, 173, 98, 0.14);
+      padding: 28px 28px 26px;
+      scrollbar-width: thin;
+      scrollbar-color: rgba(213, 173, 98, 0.35) transparent;
+    }
+
+    .booking-modal-dialog::-webkit-scrollbar {
+      width: 6px;
+    }
+
+    .booking-modal-dialog::-webkit-scrollbar-thumb {
+      background: rgba(213, 173, 98, 0.3);
+      border-radius: 99px;
+    }
+
+    .booking-modal-close {
+      position: absolute;
+      top: 16px;
+      right: 16px;
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      background: rgba(15, 17, 23, 0.9);
+      color: #fff;
+      font-size: 22px;
+      line-height: 1;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      z-index: 10;
+      transition: all 0.2s ease;
+    }
+
+    .booking-modal-close:hover {
+      border-color: var(--gold);
+      color: var(--gold2);
+      background: rgba(213, 173, 98, 0.15);
+      transform: rotate(90deg);
+    }
+
+    .booking-top-head {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 20px;
+      margin-bottom: 22px;
+      padding-right: 46px;
+      flex-wrap: wrap;
+    }
+
+    .booking-top-head .section-head {
+      margin-bottom: 0;
+      flex: 1;
+      min-width: 280px;
+    }
+
+    .booking-top-head .section-head h2 {
+      font-size: clamp(22px, 3vw, 30px);
+      margin: 6px 0 8px;
+    }
+
+    .booking-top-head .section-head p {
+      font-size: 14px;
+      line-height: 1.6;
+    }
+
+    .booking-top-head .section-head strong {
+      color: var(--gold2);
+    }
+
+    .booking-total-banner {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      padding: 14px 20px;
+      border-radius: 12px;
+      position: relative;
+      overflow: hidden;
+      isolation: isolate;
+      border: 1px solid rgba(213, 173, 98, 0.22);
+      background: rgba(213, 173, 98, 0.08);
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.5), 0 0 25px rgba(213, 173, 98, 0.12);
+    }
+
+    .booking-total-label {
+      font-size: 10.5px;
+      font-weight: 700;
+      letter-spacing: 1.6px;
+      color: var(--gold2);
+    }
+
+    .booking-total-price {
+      font-size: 32px;
+      font-weight: 700;
+      letter-spacing: -1px;
+      line-height: 1.1;
+      color: #fff;
+      margin: 4px 0;
+      text-shadow: 0 0 22px rgba(213, 173, 98, 0.4);
+    }
+
+    .booking-total-note {
+      font-size: 11.5px;
+      color: var(--muted);
+    }
+
+    .booking-board {
+      display: grid;
+      grid-template-columns: minmax(0, 390px) minmax(0, 1fr);
+      gap: 20px;
+      align-items: stretch;
+    }
+
+    .booking-list-panel {
+      display: flex;
+      flex-direction: column;
+      border: 1px solid rgba(213, 173, 98, 0.22);
+      border-radius: 14px;
+      background: linear-gradient(160deg, #14171d, #0d0f13);
+      box-shadow: 0 16px 40px rgba(0, 0, 0, 0.55);
+      overflow: hidden;
+      max-height: 600px;
+    }
+
+    .booking-list-header {
+      display: flex;
+      flex-direction: column;
+      align-items: stretch;
+      gap: 10px;
+      padding: 14px 14px 12px;
+      border-bottom: 1px solid var(--line);
+      background: rgba(255, 255, 255, 0.025);
+    }
+
+    .booking-list-top-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .booking-list-title {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 13px;
+      font-weight: 700;
+      color: #fff;
+    }
+
+    .booking-count-pill {
+      font-size: 11px;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 99px;
+      background: rgba(213, 173, 98, 0.15);
+      border: 1px solid rgba(213, 173, 98, 0.35);
+      color: var(--gold2);
+    }
+
+    .booking-select-all-btn {
+      padding: 5px 10px;
+      border-radius: 6px;
+      border: 1px solid rgba(213, 173, 98, 0.45);
+      background: rgba(213, 173, 98, 0.08);
+      color: var(--gold2);
+      font-size: 11px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background 0.2s ease, color 0.2s ease;
+    }
+
+    .booking-select-all-btn:hover {
+      background: var(--gold);
+      color: #0c0e12;
+    }
+
+    .booking-search-wrap {
+      position: relative;
+      display: flex;
+      align-items: center;
+    }
+
+    .booking-search-icon {
+      position: absolute;
+      left: 11px;
+      width: 14px;
+      height: 14px;
+      color: var(--muted);
+      pointer-events: none;
+    }
+
+    .booking-search-input {
+      width: 100%;
+      padding: 8px 28px 8px 32px;
+      border-radius: 8px;
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      background: rgba(9, 10, 14, 0.78);
+      color: #fff;
+      font-size: 12.5px;
+      outline: none;
+      transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .booking-search-input::placeholder {
+      color: #707684;
+    }
+
+    .booking-search-input:focus {
+      border-color: rgba(213, 173, 98, 0.65);
+      box-shadow: 0 0 0 3px rgba(213, 173, 98, 0.12);
+    }
+
+    .booking-search-clear {
+      position: absolute;
+      right: 8px;
+      border: none;
+      background: transparent;
+      color: var(--muted);
+      font-size: 16px;
+      cursor: pointer;
+      line-height: 1;
+    }
+
+    .booking-search-empty {
+      padding: 28px 16px;
+      text-align: center;
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    .booking-list-scroll {
+      overflow-y: auto;
+      padding: 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      scrollbar-width: thin;
+      scrollbar-color: rgba(213, 173, 98, 0.35) transparent;
+    }
+
+    .booking-list-scroll::-webkit-scrollbar {
+      width: 5px;
+    }
+
+    .booking-list-scroll::-webkit-scrollbar-thumb {
+      background: rgba(213, 173, 98, 0.28);
+      border-radius: 99px;
+    }
+
+    .booking-row {
+      position: relative;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 10px 12px;
+      border-radius: 10px;
+      border: 1px solid rgba(255, 255, 255, 0.05);
+      background: rgba(255, 255, 255, 0.02);
+      cursor: pointer;
+      transition: all 0.22s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .booking-row:hover {
+      transform: translateX(3px);
+      background: rgba(255, 255, 255, 0.045);
+      border-color: rgba(213, 173, 98, 0.3);
+    }
+
+    .booking-row.is-viewing {
+      transform: translateX(3px);
+      background: linear-gradient(90deg, rgba(213, 173, 98, 0.16), rgba(213, 173, 98, 0.04));
+      border-color: rgba(213, 173, 98, 0.72);
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.35), inset 3px 0 0 var(--gold);
+    }
+
+    .booking-row.is-checked:not(.is-viewing) {
+      border-color: rgba(143, 189, 155, 0.38);
+      background: rgba(143, 189, 155, 0.06);
+    }
+
+    .booking-check {
+      width: 22px;
+      height: 22px;
+      border-radius: 6px;
+      border: 1.5px solid rgba(255, 255, 255, 0.25);
+      background: rgba(9, 10, 12, 0.7);
+      color: #0c0e12;
+      font-size: 13px;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .booking-check.is-checked {
+      border-color: var(--gold);
+      background: linear-gradient(135deg, #f5dfac, #d5ad62);
+    }
+
+    .booking-code {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--gold);
+      font-variant-numeric: tabular-nums;
+      width: 22px;
+      flex-shrink: 0;
+    }
+
+    .booking-name {
+      flex: 1;
+      font-size: 13px;
+      font-weight: 600;
+      color: #eceef2;
+      line-height: 1.35;
+    }
+
+    .booking-row-price {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--gold2);
+      font-variant-numeric: tabular-nums;
+      flex-shrink: 0;
+      padding: 3px 8px;
+      border-radius: 6px;
+      background: rgba(213, 173, 98, 0.09);
+      border: 1px solid rgba(213, 173, 98, 0.18);
+    }
+
+    .booking-row.is-viewing .booking-row-price {
+      background: rgba(213, 173, 98, 0.22);
+      border-color: rgba(213, 173, 98, 0.45);
+      color: #fff;
+    }
+
+    @keyframes bookingSpinBeam {
+      0% { transform: translate(-50%, -50%) rotate(0deg); }
+      100% { transform: translate(-50%, -50%) rotate(360deg); }
+    }
+
+    .booking-detail-panel {
+      display: flex;
+      flex-direction: column;
+      border-radius: 14px;
+      position: relative;
+      overflow: hidden;
+      isolation: isolate;
+      border: 1px solid rgba(213, 173, 98, 0.22);
+      background: rgba(213, 173, 98, 0.08);
+      box-shadow: 0 20px 55px rgba(0, 0, 0, 0.78), 0 0 36px rgba(213, 173, 98, 0.16);
+    }
+
+    .booking-detail-panel::before,
+    .booking-total-banner::before {
+      content: "";
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      width: 240%;
+      aspect-ratio: 1 / 1;
+      background: conic-gradient(
+        from 0deg,
+        transparent 0deg,
+        transparent 90deg,
+        rgba(213, 173, 98, 0.45) 130deg,
+        #f5dfac 160deg,
+        #ffffff 175deg,
+        rgba(213, 173, 98, 0.6) 185deg,
+        transparent 215deg,
+        transparent 270deg,
+        rgba(213, 173, 98, 0.45) 310deg,
+        #f5dfac 340deg,
+        #ffffff 355deg,
+        transparent 360deg
+      );
+      animation: bookingSpinBeam 4s linear infinite;
+      pointer-events: none;
+      z-index: -2;
+    }
+
+    .booking-total-banner::before {
+      animation-duration: 3.2s;
+    }
+
+    .booking-detail-panel::after,
+    .booking-total-banner::after {
+      content: "";
+      position: absolute;
+      inset: 2px;
+      border-radius: 12px;
+      background: radial-gradient(ellipse at 50% 0%, rgba(213, 173, 98, 0.14), rgba(14, 16, 21, 0.99) 62%), #0e1015;
+      pointer-events: none;
+      z-index: -1;
+    }
+
+    .booking-total-banner::after {
+      border-radius: 10px;
+      background: radial-gradient(ellipse at 100% 0%, rgba(213, 173, 98, 0.18), rgba(14, 16, 21, 0.99) 75%), #0e1015;
+    }
+
+    .booking-detail-body {
+      position: relative;
+      overflow: hidden;
+      padding: 24px;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .booking-watermark {
+      position: absolute;
+      top: 10px;
+      right: 20px;
+      font-size: 116px;
+      font-weight: 700;
+      line-height: 1;
+      letter-spacing: -5px;
+      color: rgba(213, 173, 98, 0.045);
+      pointer-events: none;
+      user-select: none;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .booking-detail-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .booking-detail-badges {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .booking-detail-badge {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 1.6px;
+      color: var(--gold2);
+      padding: 4px 10px;
+      border-radius: 99px;
+      background: rgba(213, 173, 98, 0.14);
+      border: 1px solid rgba(213, 173, 98, 0.4);
+    }
+
+    .booking-detail-price-pill {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.8px;
+      padding: 4px 10px;
+      border-radius: 99px;
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      color: #fff;
+    }
+
+    .booking-detail-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--green);
+      padding: 4px 10px;
+      border-radius: 99px;
+      background: rgba(143, 189, 155, 0.12);
+      border: 1px solid rgba(143, 189, 155, 0.35);
+    }
+
+    .booking-live-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--green);
+      box-shadow: 0 0 8px var(--green);
+    }
+
+    .booking-detail-title {
+      margin: 0;
+      font-size: clamp(20px, 2.6vw, 26px);
+      font-weight: 700;
+      color: #fff;
+      letter-spacing: -0.5px;
+    }
+
+    .booking-detail-summary {
+      margin: 0;
+      font-size: 14px;
+      line-height: 1.65;
+      color: #d6d9e0;
+    }
+
+    .booking-detail-box {
+      padding: 15px 17px;
+      border-radius: 10px;
+      background: linear-gradient(160deg, rgba(255, 255, 255, 0.035), rgba(9, 10, 14, 0.65));
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06);
+    }
+
+    .booking-detail-box h4 {
+      margin: 0 0 10px;
+      font-size: 12px;
+      letter-spacing: 1.4px;
+      text-transform: uppercase;
+      color: var(--gold2);
+    }
+
+    .booking-highlights {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .booking-highlights li {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      font-size: 13.5px;
+      line-height: 1.5;
+      color: #d5d7dc;
+    }
+
+    .booking-hl-icon {
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      background: rgba(213, 173, 98, 0.15);
+      border: 1px solid rgba(213, 173, 98, 0.4);
+      color: var(--gold2);
+      font-size: 11px;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      margin-top: 1px;
+    }
+
+    .booking-toggle-current-btn {
+      width: 100%;
+      padding: 11px 16px;
+      border-radius: 8px;
+      border: 1px dashed rgba(213, 173, 98, 0.5);
+      background: rgba(213, 173, 98, 0.08);
+      color: var(--gold2);
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .booking-toggle-current-btn:hover {
+      background: rgba(213, 173, 98, 0.18);
+      border-color: var(--gold);
+    }
+
+    .booking-toggle-current-btn.is-selected {
+      border-style: solid;
+      border-color: rgba(143, 189, 155, 0.55);
+      background: rgba(143, 189, 155, 0.12);
+      color: var(--green);
+    }
+
+    .booking-cart-preview {
+      margin-top: auto;
+      padding-top: 12px;
+      border-top: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    .booking-cart-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--muted);
+      margin-bottom: 8px;
+    }
+
+    .booking-clear-btn {
+      border: none;
+      background: transparent;
+      color: #ff7b80;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .booking-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      max-height: 92px;
+      overflow-y: auto;
+    }
+
+    .booking-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 10px;
+      border-radius: 99px;
+      border: 1px solid rgba(213, 173, 98, 0.35);
+      background: rgba(213, 173, 98, 0.1);
+      color: #eceef2;
+      font-size: 11.5px;
+      cursor: pointer;
+    }
+
+    .booking-chip strong {
+      color: var(--gold2);
+    }
+
+    .booking-chip-remove {
+      border: none;
+      background: transparent;
+      color: var(--muted);
+      font-size: 14px;
+      line-height: 1;
+      padding: 0 2px;
+      cursor: pointer;
+    }
+
+    .booking-chip-remove:hover {
+      color: #ff686e;
+    }
+
+    .booking-empty-hint {
+      margin: 0;
+      font-size: 12.5px;
+      color: var(--muted);
+      font-style: italic;
+    }
+
+    .booking-bottom-split {
+      display: grid;
+      grid-template-columns: 1fr 1.35fr;
+      border-top: 1.5px solid rgba(213, 173, 98, 0.45);
+      background: rgba(9, 10, 14, 0.92);
+      margin: 0 2px 2px;
+      border-radius: 0 0 11px 11px;
+    }
+
+    .booking-split-cell {
+      padding: 16px 20px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 8px;
+    }
+
+    .booking-split-cell.is-mentor {
+      border-right: 1.5px solid rgba(213, 173, 98, 0.35);
+    }
+
+    .booking-split-label {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 1.4px;
+      text-transform: uppercase;
+      color: var(--gold);
+    }
+
+    .booking-mentor-switch {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .booking-mentor-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      padding: 8px 12px;
+      border-radius: 10px;
+      border: 1px solid var(--line);
+      background: rgba(255, 255, 255, 0.04);
+      color: var(--muted);
+      font-size: 13px;
+      font-weight: 700;
+      text-align: left;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .booking-mentor-btn.active {
+      border-color: var(--gold);
+      background: rgba(213, 173, 98, 0.18);
+      color: var(--gold2);
+      box-shadow: 0 0 14px rgba(213, 173, 98, 0.25);
+    }
+
+    .booking-mentor-avatar {
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(213, 173, 98, 0.35);
+      color: var(--gold2);
+      font-size: 11px;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .booking-mentor-btn.active .booking-mentor-avatar {
+      background: linear-gradient(135deg, #f5dfac, #d5ad62);
+      color: #0c0e12;
+      border-color: #fff;
+    }
+
+    .booking-mentor-info {
+      display: flex;
+      flex-direction: column;
+      line-height: 1.2;
+    }
+
+    .booking-mentor-info strong {
+      font-size: 13px;
+      color: inherit;
+    }
+
+    .booking-mentor-info small {
+      font-size: 10px;
+      color: var(--muted);
+      font-weight: 500;
+    }
+
+    .booking-split-price-row {
+      display: flex;
+      align-items: baseline;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .booking-old-total {
+      font-size: 15px;
+      color: var(--muted);
+    }
+
+    .booking-final-price {
+      font-size: 30px;
+      font-weight: 700;
+      letter-spacing: -0.8px;
+      color: #fff;
+      line-height: 1.1;
+    }
+
+    .booking-final-price small {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--gold2);
+      letter-spacing: 0;
+    }
+
+    .booking-save-badge {
+      font-size: 11px;
+      font-weight: 700;
+      padding: 3px 9px;
+      border-radius: 99px;
+      background: rgba(143, 189, 155, 0.16);
+      border: 1px solid rgba(143, 189, 155, 0.45);
+      color: var(--green);
+    }
+
+    .booking-cta-group {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-top: 4px;
+      flex-wrap: wrap;
+    }
+
+    .btn.booking-submit-btn {
+      padding: 10px 20px;
+      font-size: 12.5px;
+    }
+
+    .booking-copy-btn {
+      padding: 10px 14px;
+      border-radius: 7px;
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      background: rgba(255, 255, 255, 0.05);
+      color: #e2e4e9;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .booking-copy-btn:hover {
+      border-color: var(--gold);
+      color: var(--gold2);
+    }
+
+    .booking-copy-btn.is-copied {
+      border-color: rgba(143, 189, 155, 0.6);
+      background: rgba(143, 189, 155, 0.14);
+      color: var(--green);
+    }
+
+    @media (max-width: 1024px) {
+      .booking-board {
+        grid-template-columns: 1fr;
+      }
+
+      .booking-list-panel {
+        max-height: 360px;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .booking-modal-backdrop {
+        padding: 10px;
+      }
+
+      .booking-modal-dialog {
+        padding: 18px 14px 16px;
+        max-height: calc(100vh - 20px);
+      }
+
+      .booking-top-head {
+        padding-right: 36px;
+      }
+
+      .booking-total-banner {
+        width: 100%;
+        align-items: flex-start;
+      }
+
+      .booking-detail-body {
+        padding: 16px 14px;
+      }
+
+      .booking-bottom-split {
+        grid-template-columns: 1fr;
+      }
+
+      .booking-split-cell.is-mentor {
+        border-right: none;
+        border-bottom: 1px solid rgba(213, 173, 98, 0.3);
+      }
+    }
+
+    .booking-top-head .section-head .booking-motto {
+      font-size: 11.5px;
+      font-weight: 700;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      color: var(--gold2);
+      margin: 0 0 8px;
+    }
+
+    .booking-phase-tabs {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .booking-phase-tab {
+      padding: 4px 9px;
+      border-radius: 6px;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      background: rgba(255, 255, 255, 0.03);
+      color: var(--muted);
+      font-size: 11px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .booking-phase-tab:hover {
+      border-color: rgba(213, 173, 98, 0.45);
+      color: #fff;
+    }
+
+    .booking-phase-tab.active {
+      border-color: var(--gold);
+      background: rgba(213, 173, 98, 0.16);
+      color: var(--gold2);
+    }
+
+    .booking-phase-divider {
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 1.3px;
+      text-transform: uppercase;
+      color: var(--gold);
+      padding: 8px 6px 4px;
+      margin-top: 4px;
+      border-bottom: 1px solid rgba(213, 173, 98, 0.16);
+    }
+
+    .booking-phase-divider:first-child {
+      margin-top: 0;
+      padding-top: 2px;
+    }
+
+    .booking-row-meta {
+      flex: 1;
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .booking-row-sub {
+      font-size: 11px;
+      color: var(--muted);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .booking-detail-subtitle {
+      margin: -6px 0 0;
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--gold2);
+      letter-spacing: 0.2px;
+    }
+
+    .booking-detail-paragraphs {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .booking-detail-paragraphs p {
+      margin: 0;
+      font-size: 14px;
+      line-height: 1.68;
+      color: #d6d9e0;
+    }
+
+    .booking-lesson-nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-top: auto;
+      padding-top: 14px;
+      border-top: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    .booking-nav-btn {
+      padding: 8px 14px;
+      border-radius: 8px;
+      border: 1px solid rgba(213, 173, 98, 0.35);
+      background: rgba(213, 173, 98, 0.08);
+      color: var(--gold2);
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .booking-nav-btn:hover:not(:disabled) {
+      background: rgba(213, 173, 98, 0.2);
+      border-color: var(--gold);
+      color: #fff;
+    }
+
+    .booking-nav-btn:disabled {
+      opacity: 0.35;
+      cursor: not-allowed;
+    }
+
+    .booking-nav-counter {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--muted);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .booking-code {
+      font-size: 11.5px;
+      font-weight: 700;
+      color: var(--gold);
+      font-variant-numeric: tabular-nums;
+      min-width: 28px;
+      flex-shrink: 0;
+    }
+
     /* ========================= */
   </style>
 </head>
@@ -4195,6 +5278,8 @@
           </div>
           <div class="course-grid" ref="coursesStage">
             <article class="course" v-for="course in courses" :key="course.code"
+              @click="onCourseCardClick($event, course)"
+              :style="course.isDiamondCta ? { cursor: 'pointer' } : null"
               :class="{featured: course.featured, 'course-diamond-cta': course.isDiamondCta, 'is-disabled-card': course.disabled, 'no-details': !hasCourseDetails(course), 'is-expanded': hasCourseDetails(course) && isCourseExpanded(course.code), 'is-instant': coursesInstantCollapse}">
               <template v-if="course.isDiamondCta">
                 <div class="diamond-progress" aria-hidden="true">
@@ -4223,7 +5308,7 @@
                       <div class="eyebrow cta-eyebrow">{{ course.title }}</div>
                       <span class="mentorship-live-tag">Đang mở đăng ký</span>
                     </div>
-                    <h3 class="mentorship-headline">Đào tạo độc lập &amp; Cá nhân hóa 1-1</h3>
+                    <h3 class="mentorship-headline">Đào tạo độc lập & Cá nhân hóa 1•1</h3>
                     <p class="mentorship-desc">{{ course.subtitle }}</p>
                     <div class="mentorship-orbit-wrap" id="mentorshipOrbit" aria-label="3 giá trị cốt lõi Mentorship 1•1">
                       <div class="m-orbit-ring" aria-hidden="true"></div>
@@ -4233,7 +5318,7 @@
                           <i class="m-orbit-icon" aria-hidden="true">✦</i>
                           <div class="m-orbit-meta">
                             <span class="m-orbit-code">01 • EXCLUSIVE</span>
-                            <span class="m-orbit-title">Độc lập 1-1 trực tiếp</span>
+                            <span class="m-orbit-title">Độc lập 1•1 trực tiếp</span>
                           </div>
                         </div>
                         <div class="m-orbit-card" data-orbit-index="1">
@@ -4266,13 +5351,20 @@
                     </h2>
 
                     <div class="cta-action-wrap">
-                      <a class="btn diamond-btn-pulse" :href="registerUrl(course.code)" target="_blank" rel="noopener">
+                      <a class="btn diamond-btn-pulse" :href="registerUrl(course.code)" target="_blank" rel="noopener" @click.stop>
                         <span>{{ course.ctaText || 'ĐĂNG KÝ NGAY' }}</span>
                         <svg class="cta-btn-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
                           <line x1="5" y1="12" x2="19" y2="12"></line>
                           <polyline points="12 5 19 12 12 19"></polyline>
                         </svg>
                       </a>
+                      <button type="button" class="mentorship-detail-btn" @click.stop="openBookingModal">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                          <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path>
+                          <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path>
+                        </svg>
+                        <span>Thông tin chi tiết khóa học</span>
+                      </button>
                     </div>
                     <p class="mentorship-vault-note">Liên hệ trực tiếp để nhận lộ trình &amp; sắp xếp lịch</p>
                   </div>
@@ -4347,14 +5439,14 @@
             <div class="service">
               <div class="course-code">01 / PERSONAL SUPPORT</div>
               <h3>Thuê Support — KDcs</h3>
-              <div class="sub">TIN NHẮN & STREAM 1-1</div>
+              <div class="sub">TIN NHẮN & STREAM 1•1</div>
               <div class="table-wrap price-table">
                 <table>
                   <thead>
                     <tr>
                       <th>Thời hạn</th>
                       <th>Tin nhắn</th>
-                      <th>Stream 1-1</th>
+                      <th>Stream 1•1</th>
                     </tr>
                   </thead>
                   <tbody>
@@ -4368,9 +5460,12 @@
               </div>
               <ul>
                 <li>Hỗ trợ trao đổi qua tin nhắn trong thời hạn đăng ký.</li>
-                <li>Đặt lịch stream 1-1 để trao đổi trực tiếp.</li>
+                <li>Đặt lịch stream 1•1 để trao đổi trực tiếp.</li>
                 <li>Hỗ trợ giải đáp và hướng dẫn trong quá trình học.</li>
               </ul>
+              <div class="offer">
+                Thuê dịch vụ MDucSM bao gồm hổ trợ tin nhắn  1 - 2 buổi stream 1 tháng [1.5tr]
+              </div>
               <div class="offer">
                 Phí tin nhắn và phí stream được tính riêng theo gói. Thời lượng stream và cách đặt lịch
                 cần được thống nhất trước.
@@ -4662,7 +5757,7 @@
       <a href="https://discord.com/users/1453787779929608422" target="_blank" class="float-btn discord" title="Discord">
         <svg viewBox="0 0 24 24" fill="currentColor">
           <path
-            d="M19.73 5.33A18.2 18.2 0 0 0 15.23 4l-.56 1.14a16.7 16.7 0 0 0-5.34 0L8.77 4a18.2 18.2 0 0 0-4.5 1.33C1.42 9.52.65 13.6 1.04 17.63a18.2 18.2 0 0 0 5.52 2.8l1.19-1.94a11.8 11.8 0 0 1-1.87-.9l.46-.36a13 13 0 0 0 11.32 0l.46.36c-.6.36-1.23.66-1.87.9l1.19 1.94a18.2 18.2 0 0 0 5.52-2.8c.47-4.67-.8-8.71-3.23-12.3ZM8.9 14.85c-1.1 0-2-.99-2-2.2s.88-2.2 2-2.2 2.02.99 2 2.2c0 1.21-.88 2.2-2 2.2Zm6.2 0c-1.1 0-2-.99-2-2.2s.88-2.2 2-2.2 2.02.99 2 2.2c0 1.21-.88 2.2-2 2.2Z" />
+            d="M19.73 5.33A18.2 18.2 0 0 0 15.23 4l-.56 1.14a16.7 16.7 0 0 0-5.34 0L8.77 4a18.2 18.2 0 0 0-4.5 1.33C1.42 9.52.65 13.6 1.04 17.63a18.2 18.2 0 0 0 5.52 2.8l1.19-1.94a11.8 11.8 0 0 1•1.87-.9l.46-.36a13 13 0 0 0 11.32 0l.46.36c-.6.36-1.23.66-1.87.9l1.19 1.94a18.2 18.2 0 0 0 5.52-2.8c.47-4.67-.8-8.71-3.23-12.3ZM8.9 14.85c-1.1 0-2-.99-2-2.2s.88-2.2 2-2.2 2.02.99 2 2.2c0 1.21-.88 2.2-2 2.2Zm6.2 0c-1.1 0-2-.99-2-2.2s.88-2.2 2-2.2 2.02.99 2 2.2c0 1.21-.88 2.2-2 2.2Z" />
         </svg>
       </a>
 
@@ -4684,6 +5779,155 @@
         </div>
       </div>
     </transition>
+
+    <!-- Mentorship 1•1 Curriculum Modal -->
+    <transition name="booking-modal-fade">
+      <div class="booking-modal-backdrop" v-if="bookingModalOpen" @click.self="closeBookingModal" role="dialog"
+        aria-modal="true" aria-label="Lộ trình học Mentorship 1•1 — 18 Lessons">
+        <div class="booking-modal-dialog">
+          <button type="button" class="booking-modal-close" @click="closeBookingModal" aria-label="Đóng">&times;</button>
+
+          <div class="booking-top-head">
+            <div class="section-head">
+              <div class="eyebrow">MENTORSHIP 1•1 • ADVANCED TRADING EDUCATION</div>
+              <h2>Course Curriculum — 18 Lessons</h2>
+              <p class="booking-motto">FROM KNOWLEDGE TO UNDERSTANDING. FROM UNDERSTANDING TO INTERPRETATION.</p>
+              <p>
+                <strong>MENTORSHIP 1•1</strong> là chương trình đào tạo giao dịch chuyên sâu của MDucSM, được xây dựng nhằm
+                phát triển khả năng đọc hiểu, phân tích và luận giải hành vi giá thông qua hệ thống kiến thức
+                <strong>ICT Concepts</strong> và <strong>Price Action</strong>. Chương trình được thiết kế theo một lộ trình
+                có tính liên kết, giúp học viên kết nối, vận dụng và phát triển tư duy phân tích thị trường.
+              </p>
+            </div>
+            <div class="booking-total-banner">
+              <span class="booking-total-label">18 LESSONS • ONE COMPLETE JOURNEY</span>
+              <strong class="booking-total-price">${{ formatPrice(bookingFullPackageValue) }}</strong>
+              <span class="booking-total-note">Giá gốc ${{ formatPrice(bookingOriginalPackageValue) }} • Đào tạo 1•1 chuyên sâu</span>
+            </div>
+          </div>
+
+          <div class="booking-board">
+            <!-- LEFT COLUMN: 18 Lessons Curriculum List -->
+            <div class="booking-list-panel">
+              <div class="booking-list-header">
+                <div class="booking-list-top-row">
+                  <div class="booking-list-title">
+                    <span>Lộ trình học</span>
+                    <span class="booking-count-pill">{{ bookingSessions.length }} Lessons</span>
+                  </div>
+                  <div class="booking-phase-tabs">
+                    <button type="button" class="booking-phase-tab" :class="{active: bookingPhaseFilter === 'all'}"
+                      @click="bookingPhaseFilter = 'all'">Tất cả</button>
+                    <button type="button" class="booking-phase-tab" :class="{active: bookingPhaseFilter === 'foundation'}"
+                      @click="bookingPhaseFilter = 'foundation'">01–09</button>
+                    <button type="button" class="booking-phase-tab" :class="{active: bookingPhaseFilter === 'integration'}"
+                      @click="bookingPhaseFilter = 'integration'">10–13</button>
+                    <button type="button" class="booking-phase-tab" :class="{active: bookingPhaseFilter === 'advanced'}"
+                      @click="bookingPhaseFilter = 'advanced'">14–17</button>
+                  </div>
+                </div>
+              </div>
+
+              <div class="booking-list-scroll" role="listbox" aria-label="Danh sách 18 bài học Mentorship 1•1">
+                <template v-for="(session, sIdx) in filteredBookingSessions">
+                  <div v-if="sIdx === 0 || filteredBookingSessions[sIdx - 1].phaseKey !== session.phaseKey"
+                    :key="'phase-' + session.phaseKey" class="booking-phase-divider">
+                    {{ session.phaseTitle }}
+                  </div>
+                  <div :key="session.code" role="option"
+                    :aria-selected="bookingActiveCode === session.code ? 'true' : 'false'"
+                    class="booking-row"
+                    :class="{'is-viewing': bookingActiveCode === session.code}"
+                    @click="selectBookingRow(session.code)">
+                    <span class="booking-code">{{ session.code }}</span>
+                    <div class="booking-row-meta">
+                      <span class="booking-name">{{ session.title }}</span>
+                      <span class="booking-row-sub">{{ session.subtitle }}</span>
+                    </div>
+                  </div>
+                </template>
+                <div v-if="filteredBookingSessions.length === 0" class="booking-search-empty">
+                  Không tìm thấy bài học phù hợp với &ldquo;{{ bookingSearchQuery }}&rdquo;.
+                </div>
+              </div>
+            </div>
+
+            <!-- RIGHT COLUMN: Lesson Details + Bottom Split -->
+            <div class="booking-detail-panel">
+              <div class="booking-detail-body">
+                <span class="booking-watermark" aria-hidden="true">{{ activeBookingSession.code }}</span>
+
+                <div class="booking-detail-top">
+                  <div class="booking-detail-badges">
+                    <span class="booking-detail-badge">LESSON {{ activeBookingSession.code }}</span>
+                    <span class="booking-detail-price-pill">{{ activeBookingSession.phaseShort }}</span>
+                  </div>
+                  <span class="booking-detail-tag">
+                    <span class="booking-live-dot" aria-hidden="true"></span>
+                    Mentorship 1•1
+                  </span>
+                </div>
+
+                <h3 class="booking-detail-title">{{ activeBookingSession.title }}</h3>
+                <p class="booking-detail-subtitle">{{ activeBookingSession.subtitle }}</p>
+
+                <div class="booking-detail-box">
+                  <h4>{{ activeBookingSession.phaseTitle }}</h4>
+                  <div class="booking-detail-paragraphs">
+                    <p v-for="(para, pIdx) in activeBookingSession.paragraphs" :key="pIdx">{{ para }}</p>
+                  </div>
+                </div>
+
+                <div class="booking-lesson-nav">
+                  <button type="button" class="booking-nav-btn" :disabled="activeBookingIndex <= 0"
+                    @click="stepBookingLesson(-1)">&larr; Bài trước</button>
+                  <span class="booking-nav-counter">Buổi {{ activeBookingIndex + 1 }} / {{ bookingSessions.length }}</span>
+                  <button type="button" class="booking-nav-btn" :disabled="activeBookingIndex >= bookingSessions.length - 1"
+                    @click="stepBookingLesson(1)">Bài tiếp theo &rarr;</button>
+                </div>
+              </div>
+
+              <!-- BOTTOM SPLIT BAR: Mentor | Học phí & Đăng ký -->
+              <div class="booking-bottom-split">
+                <div class="booking-split-cell is-mentor">
+                  <div class="booking-split-label">Mentor hướng dẫn</div>
+                  <div class="booking-mentor-switch">
+                    <button v-for="mentor in bookingMentors" :key="mentor.name" type="button"
+                      class="booking-mentor-btn" :class="{active: bookingSelectedMentor === mentor.name}"
+                      @click="bookingSelectedMentor = mentor.name">
+                      <span class="booking-mentor-avatar">{{ mentor.initials }}</span>
+                      <span class="booking-mentor-info">
+                        <strong>{{ mentor.name }}</strong>
+                        <small>{{ mentor.role }}</small>
+                      </span>
+                    </button>
+                  </div>
+                </div>
+
+                <div class="booking-split-cell is-price">
+                  <div class="booking-split-label">Học phí trọn lộ trình (18 Lessons)</div>
+                  <div class="booking-split-price-row">
+                    <del class="booking-old-total">${{ formatPrice(bookingOriginalPackageValue) }}</del>
+                    <span class="booking-final-price">${{ formatPrice(bookingFullPackageValue) }} <small>USD</small></span>
+                    <span class="booking-save-badge">Tiết kiệm ${{ formatPrice(bookingOriginalPackageValue - bookingFullPackageValue) }}</span>
+                  </div>
+                  <div class="booking-cta-group">
+                    <a class="btn cta-btn-pulse booking-submit-btn" :href="bookingDiscordUrl" target="_blank" rel="noopener">
+                      <span>ĐĂNG KÝ NGAY</span>
+                      <svg class="cta-btn-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                        stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                        <line x1="5" y1="12" x2="19" y2="12"></line>
+                        <polyline points="12 5 19 12 12 19"></polyline>
+                      </svg>
+                    </a>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </transition>
   </div>
 
   <script>
@@ -4701,6 +5945,218 @@
         profileInstantCollapse: false,
         expandedCourses: {},
         coursesInstantCollapse: false,
+        bookingModalOpen: false,
+        bookingActiveCode: '01',
+        bookingPhaseFilter: 'all',
+        bookingSelectedMentor: 'MDucSM',
+        bookingSearchQuery: '',
+        bookingCopied: false,
+        bookingFullPackageValue: 1200,
+        bookingOriginalPackageValue: 1500,
+        bookingMentors: [
+          { name: 'MDucSM', initials: 'MD', role: 'Founder' }
+        ],
+        bookingSessions: [
+          {
+            code: '01',
+            phaseKey: 'foundation',
+            phaseShort: 'Phase 01 • Foundation',
+            phaseTitle: 'FOUNDATION & MARKET CONCEPTS',
+            title: 'QML • FVG • iFVG • RB & MORE',
+            subtitle: 'Understanding Price Delivery',
+            paragraphs: [
+              'Khám phá các khái niệm quan trọng trong hệ thống giao dịch, tìm hiểu đặc điểm, cơ chế hình thành và cách nhận diện những vùng giá có ý nghĩa trong quá trình vận động của thị trường.'
+            ]
+          },
+          {
+            code: '02',
+            phaseKey: 'foundation',
+            phaseShort: 'Phase 01 • Foundation',
+            phaseTitle: 'FOUNDATION & MARKET CONCEPTS',
+            title: 'IRL/ERL • PO3 • MMXM',
+            subtitle: 'Liquidity & Market Models',
+            paragraphs: [
+              'Tìm hiểu mối quan hệ giữa thanh khoản bên trong, thanh khoản bên ngoài và các mô hình vận động giá. Phát triển khả năng nhận diện mục tiêu giá và bối cảnh thị trường thông qua các mô hình ICT.'
+            ]
+          },
+          {
+            code: '03',
+            phaseKey: 'foundation',
+            phaseShort: 'Phase 01 • Foundation',
+            phaseTitle: 'FOUNDATION & MARKET CONCEPTS',
+            title: 'MARKET WAVE STRUCTURE • SDP',
+            subtitle: 'Decoding Market Structure',
+            paragraphs: [
+              'Nghiên cứu cấu trúc sóng và SDP, tìm hiểu cách thị trường hình thành, phát triển và thay đổi trạng thái. Từ đó nâng cao khả năng quan sát cấu trúc và đánh giá diễn biến giá.'
+            ]
+          },
+          {
+            code: '04',
+            phaseKey: 'foundation',
+            phaseShort: 'Phase 01 • Foundation',
+            phaseTitle: 'FOUNDATION & MARKET CONCEPTS',
+            title: 'CONCEPT TRADE',
+            subtitle: 'Building a Trading Perspective',
+            paragraphs: [
+              'Tiếp cận tư duy giao dịch dựa trên các khái niệm cốt lõi. Hiểu cách hình thành một ý tưởng giao dịch, xác định bối cảnh và liên kết các yếu tố phân tích trước khi đưa ra quyết định.'
+            ]
+          },
+          {
+            code: '05',
+            phaseKey: 'foundation',
+            phaseShort: 'Phase 01 • Foundation',
+            phaseTitle: 'FOUNDATION & MARKET CONCEPTS',
+            title: 'CANDLE PROFILE',
+            subtitle: 'The Language of Candles',
+            paragraphs: [
+              'Giải mã hành vi nến thông qua cấu trúc, hình thái và cách đóng cửa. Phát triển khả năng quan sát diễn biến giá thay vì chỉ ghi nhớ những mô hình nến thông thường.'
+            ]
+          },
+          {
+            code: '06',
+            phaseKey: 'foundation',
+            phaseShort: 'Phase 01 • Foundation',
+            phaseTitle: 'FOUNDATION & MARKET CONCEPTS',
+            title: 'WICKS',
+            subtitle: 'Understanding Wick Behavior',
+            paragraphs: [
+              'Nghiên cứu đặc điểm của bóng nến và những thông tin có thể quan sát được từ hành vi giá. Tìm hiểu cách đọc phản ứng của thị trường thông qua các vùng giá được kiểm tra và từ chối.'
+            ]
+          },
+          {
+            code: '07',
+            phaseKey: 'foundation',
+            phaseShort: 'Phase 01 • Foundation',
+            phaseTitle: 'FOUNDATION & MARKET CONCEPTS',
+            title: 'VALUE BLOCK & MOMENTUM',
+            subtitle: 'Value & Market Momentum',
+            paragraphs: [
+              'Khám phá mối liên hệ giữa Value Block và Momentum trong quá trình vận động của giá. Phát triển khả năng đánh giá chất lượng chuyển động và những yếu tố có ý nghĩa trong quá trình phân tích.'
+            ]
+          },
+          {
+            code: '08',
+            phaseKey: 'foundation',
+            phaseShort: 'Phase 01 • Foundation',
+            phaseTitle: 'FOUNDATION & MARKET CONCEPTS',
+            title: 'ADVANCED MARKET STRUCTURE',
+            subtitle: 'Beyond Basic Structure',
+            paragraphs: [
+              'Tiếp cận cấu trúc thị trường ở cấp độ nâng cao. Phát triển khả năng nhận diện những thay đổi trong cấu trúc và hiểu rõ hơn về sự chuyển dịch của hành vi giá.'
+            ]
+          },
+          {
+            code: '09',
+            phaseKey: 'foundation',
+            phaseShort: 'Phase 01 • Foundation',
+            phaseTitle: 'FOUNDATION & MARKET CONCEPTS',
+            title: 'TIME TRADE',
+            subtitle: 'Time & Market Behavior',
+            paragraphs: [
+              'Nghiên cứu vai trò của thời gian trong giao dịch. Hiểu mối quan hệ giữa thời điểm, phiên giao dịch và diễn biến giá để xây dựng kỳ vọng phù hợp với từng giai đoạn của thị trường.'
+            ]
+          },
+          {
+            code: '10',
+            phaseKey: 'integration',
+            phaseShort: 'Phase 02 • Integration',
+            phaseTitle: 'KNOWLEDGE INTEGRATION & ANALYTICAL DEVELOPMENT',
+            title: 'KNOWLEDGE INTEGRATION',
+            subtitle: 'Connecting the Pieces',
+            paragraphs: [
+              'Không dừng lại ở việc ghi nhớ kiến thức, học viên bắt đầu kết nối những khái niệm đã tiếp nhận thành một hệ thống tư duy thống nhất.',
+              'Mục tiêu là chuyển đổi kiến thức rời rạc thành khả năng vận dụng trong quá trình đọc và phân tích thị trường.'
+            ]
+          },
+          {
+            code: '11',
+            phaseKey: 'integration',
+            phaseShort: 'Phase 02 • Integration',
+            phaseTitle: 'KNOWLEDGE INTEGRATION & ANALYTICAL DEVELOPMENT',
+            title: 'MARKET ANALYSIS BLUEPRINT',
+            subtitle: 'The Architecture of Market Analysis',
+            paragraphs: [
+              'Xây dựng trình tự phân tích thị trường có hệ thống. Hiểu cách tiếp cận thị trường từ bối cảnh tổng thể đến những yếu tố cụ thể, tạo nền tảng cho quá trình hình thành một nhận định giao dịch.'
+            ]
+          },
+          {
+            code: '11B',
+            phaseKey: 'integration',
+            phaseShort: 'Phase 02 • Integration',
+            phaseTitle: 'KNOWLEDGE INTEGRATION & ANALYTICAL DEVELOPMENT',
+            title: 'ADVANCED ANALYSIS',
+            subtitle: 'Advanced Analytical Framework',
+            paragraphs: [
+              'Phần nội dung phân tích nâng cao, tiếp nối lộ trình xây dựng tư duy và khả năng đánh giá thị trường.'
+            ]
+          },
+          {
+            code: '12',
+            phaseKey: 'integration',
+            phaseShort: 'Phase 02 • Integration',
+            phaseTitle: 'KNOWLEDGE INTEGRATION & ANALYTICAL DEVELOPMENT',
+            title: 'PRECISION ENTRY MODELS',
+            subtitle: 'Understanding Entry Opportunities',
+            paragraphs: [
+              'Tìm hiểu những mô hình Entry và các yếu tố cần xem xét trước khi thực hiện giao dịch. Phát triển khả năng đánh giá điều kiện vào lệnh, hạn chế những quyết định thiếu cơ sở.'
+            ]
+          },
+          {
+            code: '13',
+            phaseKey: 'integration',
+            phaseShort: 'Phase 02 • Integration',
+            phaseTitle: 'KNOWLEDGE INTEGRATION & ANALYTICAL DEVELOPMENT',
+            title: 'BEYOND EXPANSION',
+            subtitle: 'What Comes After Expansion?',
+            paragraphs: [
+              'Khám phá những diễn biến tiếp theo sau quá trình Expansion. Phát triển khả năng quan sát, đánh giá trạng thái thị trường và xây dựng kỳ vọng đối với những chuyển động tiếp theo.'
+            ]
+          },
+          {
+            code: '14',
+            phaseKey: 'advanced',
+            phaseShort: 'Phase 03 • Interpretation',
+            phaseTitle: 'ADVANCED CONCEPTS & PRICE INTERPRETATION',
+            title: 'SMT P&P | PAST & PRESENT',
+            subtitle: 'The Evolution of SMT',
+            paragraphs: [
+              'Khám phá SMT thông qua góc nhìn lịch sử và hiện tại. Tìm hiểu sự phát triển trong cách tiếp cận, nhận diện và vận dụng SMT trong quá trình phân tích thị trường.'
+            ]
+          },
+          {
+            code: '15',
+            phaseKey: 'advanced',
+            phaseShort: 'Phase 03 • Interpretation',
+            phaseTitle: 'ADVANCED CONCEPTS & PRICE INTERPRETATION',
+            title: 'RECOGNIZED SMT',
+            subtitle: 'Understanding Recognized SMT',
+            paragraphs: [
+              'Tập trung vào việc nhận diện và đánh giá SMT trong bối cảnh thị trường. Phát triển khả năng phân biệt những tín hiệu có ý nghĩa và mối liên hệ giữa chúng với cấu trúc giá.'
+            ]
+          },
+          {
+            code: '16',
+            phaseKey: 'advanced',
+            phaseShort: 'Phase 03 • Interpretation',
+            phaseTitle: 'ADVANCED CONCEPTS & PRICE INTERPRETATION',
+            title: 'HIDDEN MSB & HIDDEN SMT',
+            subtitle: 'Beyond Visible Market Signals',
+            paragraphs: [
+              'Tiếp cận những dạng MSB và SMT ẩn, mở rộng khả năng quan sát những tín hiệu không dễ nhận biết thông qua cách đọc thị trường thông thường.'
+            ]
+          },
+          {
+            code: '17',
+            phaseKey: 'advanced',
+            phaseShort: 'Phase 03 • Interpretation',
+            phaseTitle: 'ADVANCED CONCEPTS & PRICE INTERPRETATION',
+            title: 'DECODING S&D',
+            subtitle: 'Understanding the Difference',
+            paragraphs: [
+              'Phân biệt và giải mã bản chất các vùng Supply & Demand có ý nghĩa trong bối cảnh thị trường, tách biệt vùng giá chất lượng cao với những vùng cản thông thường.'
+            ]
+          }
+        ],
         selectedRoadmap: '01',
         roadmapAutoDelay: 6000,
         roadmapRemaining: 6000,
@@ -4764,7 +6220,7 @@
 ,
         courses: [
           {
-            code: 'M1-1',
+            code: 'M1•1',
             isDiamondCta: true,
             title: 'Mentorship 1•1',
             price: 1200,
@@ -4878,6 +6334,8 @@
         feedbackHiddenPaused: false,
         activeFeedbackIndex: null,
         feedbackImages: [
+          'https://res.cloudinary.com/om18ctje/image/upload/v1797941374/52af6314-8587-48ce-9cfc-460c3465e255.jpg',
+          'https://res.cloudinary.com/om18ctje/image/upload/v1797941373/24b1fc39-2328-48eb-bf6e-b88fede20577.jpg',
           'https://res.cloudinary.com/om18ctje/image/upload/v1795671307/6071298609681995126.jpg',
           'https://res.cloudinary.com/om18ctje/image/upload/v1795671307/6071298609681995127.jpg',
           'https://res.cloudinary.com/om18ctje/image/upload/v1795671307/6071298609681995128.jpg',
@@ -4958,6 +6416,29 @@
             this.roadmapHiddenPaused ||
             this.basicRoadmap.length <= 1
           );
+        },
+        filteredBookingSessions: function () {
+          var phase = this.bookingPhaseFilter;
+          if (phase === 'all') return this.bookingSessions;
+          return this.bookingSessions.filter(function (s) {
+            return s.phaseKey === phase;
+          });
+        },
+        activeBookingIndex: function () {
+          var code = this.bookingActiveCode;
+          for (var i = 0; i < this.bookingSessions.length; i++) {
+            if (this.bookingSessions[i].code === code) return i;
+          }
+          return 0;
+        },
+        activeBookingSession: function () {
+          return this.bookingSessions[this.activeBookingIndex] || this.bookingSessions[0];
+        },
+        bookingSummaryText: function () {
+          return 'Đăng ký MENTORSHIP 1•1 (18 Lessons) | Mentor: ' + this.bookingSelectedMentor + ' | Học phí: $' + this.bookingFullPackageValue + ' USD';
+        },
+        bookingDiscordUrl: function () {
+          return this.contactUrl + '?course=' + encodeURIComponent('M1•1') + '&mentor=' + encodeURIComponent(this.bookingSelectedMentor);
         }
       },
       methods: {
@@ -4975,6 +6456,47 @@
         },
         registerUrl: function (code) {
           return this.registrationBase + '?course=' + encodeURIComponent(code);
+        },
+        openBookingModal: function () {
+          this.bookingModalOpen = true;
+          if (typeof document !== 'undefined') {
+            document.body.style.overflow = 'hidden';
+          }
+        },
+        onCourseCardClick: function (e, course) {
+          if (!course || !course.isDiamondCta) return;
+          if (this._mOrbitDidDrag) {
+            this._mOrbitDidDrag = false;
+            return;
+          }
+          if (e && e.target && e.target.closest('a, .diamond-btn-pulse')) return;
+          this.openBookingModal();
+        },
+        closeBookingModal: function () {
+          this.bookingModalOpen = false;
+          if (typeof document !== 'undefined') {
+            document.body.style.overflow = '';
+          }
+        },
+        selectBookingRow: function (code) {
+          this.bookingActiveCode = code;
+        },
+        stepBookingLesson: function (delta) {
+          var nextIdx = this.activeBookingIndex + delta;
+          if (nextIdx >= 0 && nextIdx < this.bookingSessions.length) {
+            this.bookingActiveCode = this.bookingSessions[nextIdx].code;
+          }
+        },
+        copyBookingSummary: function () {
+          var self = this;
+          if (typeof navigator !== 'undefined' && navigator.clipboard) {
+            navigator.clipboard.writeText(this.bookingSummaryText).then(function () {
+              self.bookingCopied = true;
+              setTimeout(function () {
+                self.bookingCopied = false;
+              }, 2200);
+            });
+          }
         },
         expandStory: function () {
           if (this.storyExpanded) return;
@@ -5282,6 +6804,10 @@
         },
         handleFeedbackKeydown: function (e) {
           if (e.key === 'Escape') {
+            if (this.bookingModalOpen) {
+              this.closeBookingModal();
+              return;
+            }
             if (this.mobileMenuOpen) {
               this.closeMobileMenu();
             }
@@ -5680,6 +7206,7 @@
             var onWinMove = function (e) {
               if (!isDragging) return;
               var delta = e.clientX - lastX;
+              if (Math.abs(delta) > 3) self._mOrbitDidDrag = true;
               lastX = e.clientX;
               angle += delta * 0.011;
             };
